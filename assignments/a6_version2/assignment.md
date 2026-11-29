@@ -19,21 +19,43 @@ as a human actor.
 
 ## Delivered
 
-- [SysML v2 model](model/MBSE_A6_Never_Settlers_v2.sysml) with a vehicle
+- [Version 2 assignment report (PDF)](MBSE_A6_Never_Settlers_v2.pdf) covers
+  the baseline, three functional flows and architecture comparison.
+  *(high — revised assignment and SysML model)*
+- [SysML v2 model](model/MBSE_A6_Never_Settlers_v2.sysml) with 26 system requirements in the vehicle
   baseline, process requirements, stakeholder trace, subsystem allocations
   and a planned verification method for each system requirement. The six
   logical subsystems come from A3. The goals and objectives retain the link to
   A4, including the explicitly labelled initial team targets.
   *(high — A3 model, A4 analysis and revised SysML)*
-- **Rules baseline.** Chapter I governs Prototype packaging, running gear,
+- **Rules baseline.** The project team and professor agreed to use the four
+  latest available rule chapters until an official edition supersedes them.
+  The source register records each edition and scope. Chapter I governs Prototype packaging, running gear,
   brakes and driver ballast, along with the Battery Electric drivetrain and
   protection. Chapter IV governs track behaviour, the onboard Internal
   Computer System (ICS), driver intervention, state reporting and scoring.
   The ADC exceptions relevant to the model cover sensors and related
   equipment at the vehicle envelope, the optional purpose-built motor
   controller and ADC-specific hand devices. Each regulatory requirement
-  cites its edition and article through the model's I/IV convention.
-  *(high — 2027 Chapters I and IV)*
+  cites its chapter and article. *(high — Chapters I and IV)*
+- **Poland ADC settings (SR-ADC-110).** Chapter II sets a 1.30 km course,
+  an 8 min efficiency time limit and three sectors with intermediate stops
+  and an obstacle-avoidance section. The finish line ends the final sector
+  under IV 406d. The event permits up to one scored attempt per session.
+  Unused attempts do not carry over when a team misses a session. The best
+  result counts. Practice attempts are unlimited during practice sessions,
+  with a reasonable effort to finish within the competition time limit.
+  The Safety Driver may stop manually after the rear crosses the finish,
+  and the team retrieves the vehicle immediately. The team obtains track
+  coordinates through the Data and Telemetry Portal and the briefing time
+  through the official event schedule. *(high — II 207, 237–242 and
+  IV 405d, 406, 407 and 409)*
+- **Championship scope.** Chapter III 300–305 limits the Championship Series
+  to qualified Urban Concept teams. Its race and energy allocation rules
+  and its organiser computer, telemetry and shutdown relay (III 320–322,
+  327–328) apply within that series. The Prototype ADC vehicle uses the
+  onboard ICS and status contact under IV 411–412, with Chapter I emergency
+  isolation. *(high — Chapters I, III and IV)*
 - **Black box.** The driver exchanges commands, hand-device states and
   emergency requests with the vehicle. Officials supply the start signal
   and have access to the external shutdown. The vehicle reports Autonomous
@@ -66,14 +88,12 @@ as a human actor.
 
 ## Open
 
-- **SR-ADC-110 — Poland 2027 event settings.** The available Poland Chapter II
-  is the 2026 edition. Its 1.30 km, eight minutes, three sectors and one
-  scored attempt per session are historical values (2026 Chapter II,
-  Arts. 238–240). Obtain the 2027 distance and layout, sector count,
-  timing, attempt rules and briefing schedule from Poland 2027 Chapter II.
-  Check the organiser's 2027 camera and telemetry instructions separately.
-  The 2027 Chapter IV start window and stop rules already apply.
-  *(high — local Chapter II, 2027 Chapter IV and the official event page)*
+- **Organiser instructions.** Confirm any event-specific continuation limit
+  after the 8 min efficiency cutoff, the ADC briefing time, and any request
+  for a Safety Driver camera or supplied telemetry. Chapter II §5 sets the
+  efficiency time limit. The live schedule and organiser instructions supply
+  the operational details. *(high — II 207, 237–242 and IV 405d, 407g,
+  412g and 413)*
 - **Verification.** Physical compliance, Prototype packaging and braking,
   electrical protection, safety intervention and track tests remain planned.
   This assignment baseline covers the selected design and its ADC flows.
@@ -92,9 +112,8 @@ as a human actor.
   and [2027 Chapter IV — ADC](../../course_material/shell_eco/Shell%20Eco-marathon%202027%20Official%20Rules%2C%20Chapter%20IV_%20Autonomous%20Driving%20Competition%20-%20shell-eco-marathon-twenty-twentyseven-autonomous-competition-rules-chapter-iv-final-tagged.pdf)
   define the current baseline.
 - *(high)* [Poland 2026 Chapter II](../../course_material/shell_eco/SEM%20Poland%20Chapter%20II%20Rules%202026%20-%20shell-eco-marathon-poland-2026-chapter-two-rules.pdf)
-  identifies the type of data to obtain for 2027. The [Poland 2027 event page](https://www.shellecomarathon.com/programme/poland-2027-mileage-challenge.html)
+  supplies the Poland ADC settings used for design and verification. The [Poland 2027 event page](https://www.shellecomarathon.com/programme/poland-2027-mileage-challenge.html)
   confirms the selected event and competition.
 - *(high)* [2025 Chapter III — Championship Series](../../course_material/shell_eco/Shell%20Eco-Marathon%202025%20Championship%20Series%20Rules%2C%20Chapter%203%20-%20shell-eco-marathon-2025-championship-series-rules-chapter-iii.pdf)
-  is historical context. Articles 300–301 and 305 describe a separate
-  championship for qualifying Urban Concept teams. It contributes no
-  requirements to the 2027 Prototype ADC baseline.
+  is the current Championship Series reference. Articles 300–305 define
+  the entry scope and the rules hierarchy within that competition.

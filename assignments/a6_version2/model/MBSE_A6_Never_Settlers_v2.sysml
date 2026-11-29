@@ -1,8 +1,10 @@
 package NeverSettlersA6V2 {
     doc /* MBSE4B Assignment 6. Shell Eco-marathon Poland 2027, Autonomous Driving
        Competition (ADC), Prototype, Battery Electric. A3's six logical parts are
-       retained. Allocations describe design intent. I and IV refer to the 2027
-       rules. Pending event inputs are tracked in SR-ADC-110. */
+       retained. Allocations describe design intent. The team and professor
+       agreed to use the latest available editions until officially superseded:
+       I and IV (2027), II (Poland 2026) and III (Championship Series 2025).
+       III 300-305 limits Championship rules to qualified Urban Concept teams. */
 
     package StakeholderExpectations {
         concern def <'N-01'> DemonstrateAutonomousVehicle {
@@ -27,7 +29,7 @@ package NeverSettlersA6V2 {
         }
         dependency from PassInspectionFirstTime to GainCompetitionAdmission;
         requirement def <'O-02'> CompleteAllSectors {
-            doc /* Complete all sectors in Autonomous State in at least one valid attempt. Source: IV 406c-d, 407e and 415a. */
+            doc /* Complete all three sectors in Autonomous State in at least one valid attempt. Source: II 240; IV 406c-d, 407e and 415a. */
         }
         dependency from CompleteAllSectors to DriveAutonomously;
         requirement def <'O-03'> ReliableAutonomy {
@@ -263,7 +265,7 @@ package NeverSettlersA6V2 {
 
         action <F1> driveCourse {
             doc /* Nominal attempt, with the ICS in Autonomous State and propulsion available.
-               Repeat the perceive-plan-control loop through all sectors until the rear clears
+               Repeat the perceive-plan-control loop through all three sectors until the rear clears
                the finish line. Include obstacle avoidance, complete intermediate sector stops
                and resumption. Those stops do not end Autonomous State. */
             in item courseCues : CourseCues;
@@ -415,8 +417,8 @@ package NeverSettlersA6V2 {
         allocate sectorStop to vehicleDesign.VehicleMotionSystem;
 
         requirement <'SR-ADC-104'> autonomousFinish {
-            doc /* The vehicle shall fully cross the finish within the event time limit and remain in Autonomous State from front crossing at the start until rear crossing at the finish.
-               Source: IV 407e(iv)-(v),g; 409. The finish limit is a pending input in SR-ADC-110. Planned verification: Compare authority and crossing timestamps with the event limit. */
+            doc /* For an efficiency result, the vehicle shall fully cross the finish within 8 min and remain in Autonomous State from front crossing at the start until rear crossing at the finish.
+               Source: II 238; IV 407e(iv)-(v),g; 409. See SR-ADC-110 for the course configuration. Planned verification: Compare authority and crossing timestamps with the 8 min limit. */
             subject target : 'Autonomous Vehicle';
         }
         dependency from autonomousFinish to CompleteAllSectors;
@@ -461,6 +463,15 @@ package NeverSettlersA6V2 {
         }
         dependency from reportAutonomousState to ZeroSafetyInfractions;
         allocate reportAutonomousState to vehicleDesign.AutonomousControlSystem;
+
+        requirement <'SR-ADC-110'> eventParameters {
+            doc /* The vehicle shall negotiate the 1.30 km course with three sectors and the designated obstacle-avoidance section, stopping at the intermediate sector stop lines and crossing the final sector at the finish. The efficiency time limit is 8 min. Track coordinates are available from the Data and Telemetry Portal.
+               Event procedure: Up to one scored attempt per session, with no carryover for a missed session. The best result counts. Practice attempts are unlimited in practice sessions, with a reasonable effort to finish within 8 min.
+               Source: II 237-240 (agreed current edition); IV 406c-d, 407e(iv), 409, 415. Planned verification: Run a representative timed attempt and check all three sector crossings, intermediate stops and obstacle avoidance. Check the session results against the attempt rules. */
+            subject target : 'Autonomous Vehicle';
+        }
+        dependency from eventParameters to CompleteAllSectors;
+        allocate eventParameters to vehicleDesign.AutonomousControlSystem;
 
         requirement <'SR-SAF-003'> failSafeShutdown {
             doc /* The vehicle shall provide a fail-safe emergency shutdown that disables its energy supply and propulsion.
@@ -565,8 +576,8 @@ package NeverSettlersA6V2 {
         private import LogicalModel::*;
 
         requirement <'SR-PRJ-003'> registerForADC {
-            doc /* The team shall register separately for ADC, provide readiness evidence and pass the applicable inspection and engagement/disengagement demonstration. The Safety Driver and Team Manager shall attend the ADC briefing.
-               Source: IV 403b; 404; 405a-b,d. Planned verification: Review registration and inspection evidence and record briefing attendance. */
+            doc /* The team shall register separately for ADC, provide readiness evidence and pass the applicable inspection and engagement/disengagement demonstration. The Safety Driver and Team Manager shall attend the ADC briefing. Check the official Results app for the briefing schedule and the organiser's instructions for any driver-monitoring camera or supplied telemetry.
+               Source: II 207; IV 403b; 404; 405a-b,d; 412g; 413. Planned verification: Review registration and inspection evidence, record briefing attendance, and confirm requested equipment is installed. */
             subject target : ProjectTeam;
         }
         dependency from registerForADC to PassInspectionFirstTime;
@@ -595,19 +606,6 @@ package NeverSettlersA6V2 {
         }
         dependency from traceBaselineRequirements to TraceableRequirements;
         allocate traceBaselineRequirements to team;
-    }
-
-    package PendingEventInputs {
-        private import StakeholderExpectations::*;
-        private import LogicalModel::*;
-
-        requirement <'SR-ADC-110'> eventParameters {
-            doc /* Pending source: Poland 2027 Chapter II. Record the course distance and layout, sector count, the efficiency time limit and any continuation limit, practice and scored attempt rules, and ADC briefing schedule. Check separately whether the organiser requests an in-cockpit camera or supplied telemetry.
-               Source: IV 405d; 406c; 407e(iv),g; 409; 412g; 413. Planned verification: Match every event setting to the Poland 2027 Chapter II or organiser notice before validating a representative event attempt. */
-            subject target : 'Autonomous Vehicle';
-        }
-        dependency from eventParameters to CompleteAllSectors;
-        allocate eventParameters to vehicleDesign.AutonomousControlSystem;
     }
 
     package ICSArchitectures {
@@ -647,7 +645,6 @@ package NeverSettlersA6V2 {
     package FunctionRequirementTrace {
         private import FunctionalAnalysis::*;
         private import VehicleBaseline::*;
-        private import PendingEventInputs::*;
 
         dependency from driveCourse to startAttempt, trackEnvelope, sectorStop, autonomousFinish, onboardControl, eventParameters;
         dependency from disengageAutonomy to independentHandDevices, endAutonomousAuthority, indicateAutonomousState, reportAutonomousState;
@@ -670,7 +667,7 @@ package NeverSettlersA6V2 {
             expose ProcessBaseline::*;
         }
         view eventInputs : StandardViewDefinitions::GeneralView {
-            expose PendingEventInputs::eventParameters;
+            expose VehicleBaseline::eventParameters;
         }
     }
 }

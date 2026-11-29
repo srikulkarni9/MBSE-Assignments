@@ -18,7 +18,7 @@ README — read in this order:
 | `assignments/<id>/assignment.md` | Contract of record for the assignment: Required / Delivered / Open / Sources, each line marked high / medium / low confidence. |
 | `assignments/a3_sem_rule_change_analysis/model/` | The canonical A3 model assets: `MBSE_A3_Never_Settlers_model.sysml` (textual SysML v2 export) plus its PNG and SVG renderings. |
 | `course_material/scripts/` | Lecture scripts `MBSE4B_0_Course-Intro.pdf` … `MBSE4B_5_Architecting+Modelling.pdf`. |
-| `assignments/a6_version2/` | Current A6 model and assignment document for Poland 2027 ADC. |
+| `assignments/a6_version2/` | Current A6 SysML model, assignment document and PDF report for Poland 2027 ADC. |
 | `course_material/shell_eco/` | SEM rule references. See [Project configuration](README.md#project-configuration) for editions and applicability. |
 | `misc/` | Cross-assignment references (`NASA_MBSE_a5_Cheat_Sheet1.pdf`, `NASA_Systems_Modeling_Handbook_Kurzfassung.pdf`) and `INVENTORY.md` (provenance & decision log). |
 | `misc/VERIFICATION.md` | Recorded verification runs — the documented results of `verify_repo.sh` executions. |

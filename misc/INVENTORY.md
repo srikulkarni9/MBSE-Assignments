@@ -77,6 +77,7 @@ Recorded here so the file count and the folder state stay honest (see D3).
 **A6 revision artifacts (2026-11-29):**
 
 - `assignments/a6_version2/assignment.md` — assignment revision and source register based on the A6 brief, the original A6 artifacts and the supplied rule editions.
+- `assignments/a6_version2/MBSE_A6_Never_Settlers_v2.pdf` — report based on the revised assignment and SysML requirements.
 - `assignments/a6_version2/model/MBSE_A6_Never_Settlers_v2.sysml` — derived from the original A6 SysML export. Applicability is recorded in the revision contract.
 
 **Moved (not copied) inside the repo:**
@@ -113,9 +114,10 @@ Current A6 open items are recorded in
    `.sysml`, `.sysmlx`, `.xmi` or `.kerml` file exists anywhere on this
    machine" — was true on 2026-11-18 and is stale since: the repo now holds
    the A3 model export and the A6 model.)*
-2. **Poland 2027 event rules.** The supplied Chapter II applies to Poland
-   2026. Poland 2027 Chapter II and any event-specific camera or telemetry
-   instructions are pending inputs for A6. See [SR-ADC-110 and sources](../assignments/a6_version2/assignment.md#open).
+2. **A6 event instructions and verification.** The agreed Poland Chapter II
+   settings are in `SR-ADC-110`. The briefing time, any continuation limit or
+   equipment request, and physical verification are tracked under
+   [A6 open items](../assignments/a6_version2/assignment.md#open).
 3. **The A3 PDF is AI-generated as a whole — not only its "2027 Rules"
    column.** The PDF itself carries the disclaimer *"AI generated content
    using Gemini AI"*, printed directly next to the prompt line
@@ -225,8 +227,10 @@ Current A6 open items are recorded in
   The A6 deliverables themselves (`assignments/a6_system_model_v2/MBSE_A6_Never_Settlers.pdf`
   and `model/MBSE_A6_Never_Settlers.sysml`) were **not** touched — they
   remain byte-identical to commit `d63ce6f`.
-- **D14 — Rule editions applicable to A6.** 2027 Chapters I and IV govern
-  the Prototype Battery Electric entry in the Poland 2027 ADC. Poland 2026
-  Chapter II and 2025 Championship Series Chapter III are historical
-  references. Poland 2027 Chapter II supplies the outstanding event
-  settings. [A6 sources and scope](../assignments/a6_version2/assignment.md#sources)
+- **D14 — Rule editions applicable to A6 (2026-11-29).** The project team and
+  professor agreed to use the four latest available editions until
+  officially superseded. 2027 Chapters I and IV govern the vehicle and ADC
+  rules. Poland 2026 Chapter II supplies the Poland ADC settings, and 2025
+  Chapter III applies within the Championship Series for qualified Urban
+  Concept teams (Arts. 300–305).
+  [A6 sources and scope](../assignments/a6_version2/assignment.md#sources)

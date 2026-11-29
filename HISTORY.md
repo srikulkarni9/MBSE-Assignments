@@ -33,6 +33,7 @@ the state changes.
 | 2026-11-19 | History-truthfulness and self-record round — this commit (parent `2ec3bda`), **no push**: the two remaining present-tense `origin/main` claims of the chronology converted to dated past tense (the 2026-11-18 19:37 CET row and the 2026-11-19 00:52 CET row); the review-findings repair round and this round recorded here; the Current-status heading extended; the `misc/INVENTORY.md` run/date line extended; re-verification run 7 appended to `misc/VERIFICATION.md` | parent: `2ec3bda`; this commit = `git log --oneline -1`; `misc/VERIFICATION.md` run 7 | high |
 | 2026-11-19 | Final-review closure round — this commit (parent `01d3f08`), **no push**: the one closable critical of the final review (the still unanswered relevance of the stored Shell Eco-marathon PDF) is closed with a conclusive, dated verdict — added inside README Known gaps item 2 and mirrored in `misc/INVENTORY.md` §4 D14; one Sources bullet for the local 2027 Chapter I PDF added to the A4 `assignment.md`; re-verification run 8 appended to `misc/VERIFICATION.md` | parent: `01d3f08`; this commit = `git log --oneline -1`; `misc/VERIFICATION.md` run 8 | high |
 | 2026-11-29 | Confirmed Poland 2027 ADC, Prototype and Battery Electric. Recorded the supplied rules in commit `71dcbc1` and added the revised Assignment 6 document and model under `assignments/a6_version2/`. The original A6 artifacts remain in their original folder. The repository maintainer explicitly requested a fast-forward push to the existing remote for this task. | Maintainer instruction, 2026-11-29 (team chat); [A6 contract](assignments/a6_version2/assignment.md); [verifier run](misc/VERIFICATION.md#run-9--poland-2027-a6-baseline-2026-11-29) | high |
+| 2026-11-29 | Applied the four latest available rule editions as agreed by the project team and professor, incorporated the Poland ADC settings into `SR-ADC-110` and added the version 2 report PDF. The maintainer authorised a push to the existing remote. | Maintainer instruction, 2026-11-29 (team chat); [A6 scope and deliverables](assignments/a6_version2/assignment.md) | high |
 
 ## Assumption on record (not a fact)
 
@@ -63,9 +64,9 @@ the state changes.
   submission/analysis document (reading D11, medium confidence); the SysML
   model file is **missing** (never exported) — export guide in
   `assignments/a4_problem_understanding_and_model/model/README.md`.
-- **A6:** [Current assignment and model](assignments/a6_version2/assignment.md)
-  for Poland 2027 ADC, Prototype and Battery Electric. Poland 2027 Chapter II
-  and applicable organiser instructions are pending. The [original A6
+- **A6:** [Current assignment, model and PDF report](assignments/a6_version2/assignment.md)
+  for Poland 2027 ADC, Prototype and Battery Electric. The model uses the
+  agreed Poland Chapter II track and timing settings. The [original A6
   report and model](assignments/a6_system_model_v2/assignment.md#delivered)
   record the earlier baseline.
 - **A1/A2/A5:** no artifacts on this machine; no folders invented

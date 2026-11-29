@@ -33,7 +33,7 @@ the layout tree and `misc/INVENTORY.md` §4 D2).
 | A4 — Problem understanding & model | **Delivered** (analysis PDF; medium confidence — `misc/INVENTORY.md` §4 D11) in `assignments/a4_problem_understanding_and_model/` — the SysML model file is still missing |
 | A4 — SysML model file | **Missing** — `MBSE_A4_Never_Settlers_model.sysml` was never exported; see `assignments/a4_problem_understanding_and_model/model/README.md` |
 | A6 — Original submission baseline | [Report and original SysML v2 model](assignments/a6_system_model_v2/assignment.md#delivered) |
-| A6 — Poland 2027 ADC baseline | [Assignment 6 revision and SysML v2 model](assignments/a6_version2/assignment.md#delivered) |
+| A6 — Poland 2027 ADC baseline | [Assignment 6 revision and SysML v2 model](assignments/a6_version2/assignment.md#delivered) · [Report PDF](assignments/a6_version2/MBSE_A6_Never_Settlers_v2.pdf) |
 
 ## Project configuration
 
@@ -43,11 +43,13 @@ the layout tree and `misc/INVENTORY.md` §4 D2).
 - **Vehicle category:** Prototype.
 - **Energy class:** Battery Electric.
 
-The [current A6 baseline](assignments/a6_version2/assignment.md) applies the
-2027 Chapter I and Chapter IV requirements to this configuration. The four
-references in [course_material/shell_eco/](course_material/shell_eco/) are
-2027 Chapter I (season rules), 2027 Chapter IV (ADC), Poland 2026 Chapter II
-(event precedent) and 2025 Chapter III (Championship Series precedent).
+The project team and professor agreed to use the four latest available
+[rule chapters](course_material/shell_eco/) until officially superseded.
+The [current A6 baseline](assignments/a6_version2/assignment.md) uses 2027
+Chapter I (season rules), Poland 2026 Chapter II (including the 1.30 km ADC
+course, 8 min limit and three sectors), and 2027 Chapter IV (ADC rules).
+The 2025 Chapter III is the current reference for the Championship Series
+for qualified Urban Concept teams (Arts. 300–305).
 
 ## Repository layout
 
@@ -75,6 +77,7 @@ references in [course_material/shell_eco/](course_material/shell_eco/) are
 │   │   └── model/
 │   │       └── MBSE_A6_Never_Settlers.sysml
 │   └── a6_version2/           ← Poland 2027 ADC baseline
+│       ├── MBSE_A6_Never_Settlers_v2.pdf
 │       ├── assignment.md
 │       └── model/
 │           └── MBSE_A6_Never_Settlers_v2.sysml
@@ -128,10 +131,10 @@ repo) as orientation. One further NASA reference lives next to it in
 1. The A4 SysML model file `MBSE_A4_Never_Settlers_model.sysml` is not in
    the repo — never exported; presumably it exists only inside kotar.app
    (`misc/INVENTORY.md` §3.1).
-2. **Poland 2027 event parameters** await the event-specific Chapter II
-   and any organiser camera or telemetry instructions. The model tracks
-   these inputs under `SR-ADC-110`.
-   [A6 open verification and event inputs](assignments/a6_version2/assignment.md#open)
+2. **A6 event instructions and verification.** The agreed Chapter II settings
+   are in the model under `SR-ADC-110`. The briefing time, any continuation
+   limit or equipment request, and physical verification are tracked under
+   [A6 open items](assignments/a6_version2/assignment.md#open).
 3. The whole A3 PDF is AI-generated: the disclaimer "AI generated content
    using Gemini AI" is printed in the PDF directly next to the prompt line
    ("Comparison of rule/regulation changes between 2025 Vs 2026 Vs 2027"),
