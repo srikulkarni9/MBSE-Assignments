@@ -22,13 +22,12 @@ script working as intended, not a defect:
 - check (i) fails only on **real divergence**: it asserts that `origin/main`
   stays an ancestor of the local `main`
   (`git merge-base --is-ancestor origin/main HEAD`). A normal push by the
-  repository owner keeps that true, so (i) stays green across owner pushes;
+  repository owner or an authorised contributor keeps that true;
   it turns red only if the remote is force-updated or the local history is
   rewritten. The ahead-count is reported informationally — no remote SHA and
   no minimum ahead-count is asserted any more.
-- check (d) fails if a **fourth** group-assignment folder appears under
-  `assignments/` (or if one of the three canonical folders is renamed or
-  loses its `assignment.md`); the canonical layout then has to be updated.
+- check (d) checks the four documented artifact folders under `assignments/`,
+  including both A6 baselines, and their `assignment.md` files.
 
 Needle note: check (e) documents the absolute-path needle as
 `/home/<username>` to keep this documentation from self-matching; the

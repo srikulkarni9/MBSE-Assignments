@@ -3,14 +3,13 @@
 Central collection of files and group-assignment results for the module
 **MBSE4B — Model-Based Systems Engineering**. The repository is maintained
 so that both humans and AI agents can use it as the single point of
-reference: every group assignment with actual artifacts has one folder,
+reference: each group assignment with actual artifacts has a documented folder,
 every claim about the repository's contents and history is backed by a file in the repo, and
 every gap is documented instead of invented (assignments without artifacts
 on this machine — A1/A2/A5 — deliberately get no folder; see the note below
 the layout tree and `misc/INVENTORY.md` §4 D2).
 
 - **Remote:** https://github.com/srikulkarni9/MBSE-Assignments
-  (only the repository owner pushes; all local work stays local until then).
 
 ## Module & project context
 
@@ -25,7 +24,7 @@ the layout tree and `misc/INVENTORY.md` §4 D2).
   (2025 → 2026 → 2027) must be reflected in the design — the model has to
   stay compliant while the rules change (A4 goals G-07 / objective O-08).
 
-## Current status (as of 2026-11-19)
+## Current status
 
 | Item | State |
 |---|---|
@@ -33,38 +32,22 @@ the layout tree and `misc/INVENTORY.md` §4 D2).
 | A3 — SysML model file | **Delivered** — textual SysML v2 export plus PNG/SVG renderings at `assignments/a3_sem_rule_change_analysis/model/` |
 | A4 — Problem understanding & model | **Delivered** (analysis PDF; medium confidence — `misc/INVENTORY.md` §4 D11) in `assignments/a4_problem_understanding_and_model/` — the SysML model file is still missing |
 | A4 — SysML model file | **Missing** — `MBSE_A4_Never_Settlers_model.sysml` was never exported; see `assignments/a4_problem_understanding_and_model/model/README.md` |
-| A6 — System model v2 | **Prepared for submission** — [report and SysML v2 model](assignments/a6_system_model_v2/assignment.md#delivered) |
+| A6 — Original submission baseline | [Report and original SysML v2 model](assignments/a6_system_model_v2/assignment.md#delivered) |
+| A6 — Poland 2027 ADC baseline | [Assignment 6 revision and SysML v2 model](assignments/a6_version2/assignment.md#delivered) |
 
-## Three open project decisions
+## Project configuration
 
-Three decisions of the project are still open with the team. Each one selects
-the rules that apply, so each one changes what the model has to contain. All
-three are tracked in
-[the A6 contract](assignments/a6_system_model_v2/assignment.md#open).
+- **Event:** Shell Eco-marathon Poland 2027, Autonomous Driving Competition
+  (ADC), at Silesia Ring in Kamień Śląski.
+  [Official event page](https://www.shellecomarathon.com/programme/poland-2027-mileage-challenge.html)
+- **Vehicle category:** Prototype.
+- **Energy class:** Battery Electric.
 
-- **Event — which Shell Eco-marathon event the team enters.** *Open.* The
-  values of the chosen event are published as **Chapter II**; they are not
-  in this repository. **Impact:** Chapter II fixes the course length, the
-  sector count, the attempt rules and the time limit — exactly the values
-  the requirement baseline waits for (`SR-ADC-110`, "EventParameters", in the
-  A6 model). The 2027 **Chapter I** is available locally; **Chapter IV**
-  (Autonomous Driving Competition) is referenced but not stored here.
-- **Vehicle category — Prototype or Urban Concept.** *Open.* Both are
-  modelled as alternatives (`PrototypeBE` / `UrbanConceptBE` in the A6
-  model). **Impact:** the category decides the applicable rules — wheel
-  count, driver-weight threshold, vehicle mass limit, cockpit dimensions,
-  body and brakes — and therefore which dimensional, body and brake checks
-  the team still has to perform.
-- **Energy class — Battery Electric, Hydrogen Fuel Cell or ICE.**
-  *Working assumption: Battery Electric.* The other two classes remain
-  alternatives. **Impact:** the energy class decides the applicable rules
-  for energy storage, propulsion and the emergency shutdown — for example,
-  the physical isolation of the propulsion battery applies to a Battery
-  Electric design and changes with another class.
-
-Until the decisions are confirmed, the A6 model keeps the category-,
-energy-class- and event-dependent requirements in a separate, clearly marked
-set of candidates instead of folding them into the baseline.
+The [current A6 baseline](assignments/a6_version2/assignment.md) applies the
+2027 Chapter I and Chapter IV requirements to this configuration. The four
+references in [course_material/shell_eco/](course_material/shell_eco/) are
+2027 Chapter I (season rules), 2027 Chapter IV (ADC), Poland 2026 Chapter II
+(event precedent) and 2025 Chapter III (Championship Series precedent).
 
 ## Repository layout
 
@@ -86,15 +69,18 @@ set of candidates instead of folding them into the baseline.
 │   │   ├── assignment.md      ← Required / Delivered / Open / Sources
 │   │   └── model/
 │   │       └── README.md      ← placeholder + export guide for the missing .sysml file
-│   └── a6_system_model_v2/
-│       ├── MBSE_A6_Never_Settlers.pdf
+│   ├── a6_system_model_v2/     ← original A6 report and model
+│   │   ├── MBSE_A6_Never_Settlers.pdf
+│   │   ├── assignment.md
+│   │   └── model/
+│   │       └── MBSE_A6_Never_Settlers.sysml
+│   └── a6_version2/           ← Poland 2027 ADC baseline
 │       ├── assignment.md
 │       └── model/
-│           └── MBSE_A6_Never_Settlers.sysml
+│           └── MBSE_A6_Never_Settlers_v2.sysml
 ├── course_material/
 │   ├── scripts/               ← lecture scripts MBSE4B_0 … MBSE4B_5
-│   └── shell_eco/             ← official SEM 2027 rules, Chapter I (local copy)
-│       └── Shell Eco-marathon 2027 Official Rules, Chapter I - shell-eco-marathon-2027-official-rules-chapter-one.pdf
+│   └── shell_eco/             ← 4 rule PDFs (2027 I and IV, Poland 2026 II, 2025 III)
 ├── misc/
 │   ├── INVENTORY.md           ← provenance of every file, decisions, documented gaps
 │   ├── VERIFICATION.md        ← recorded verification runs (results of verify_repo.sh)
@@ -142,23 +128,10 @@ repo) as orientation. One further NASA reference lives next to it in
 1. The A4 SysML model file `MBSE_A4_Never_Settlers_model.sysml` is not in
    the repo — never exported; presumably it exists only inside kotar.app
    (`misc/INVENTORY.md` §3.1).
-2. The repo stores the **2027 Chapter I** rulebook only
-   (`course_material/shell_eco/`). The event-specific **Chapter II** and the
-   **Chapter IV** (Autonomous Driving Competition) are referenced by the A6
-   contract but are **not** stored here — the complete rule set is therefore
-   *not* in this repository. A6 works from the local Chapter I and the
-   official 2027 Chapter IV; the event-specific Chapter II parameters remain
-   open. See [the A6 contract](assignments/a6_system_model_v2/assignment.md#open).
-   **Relevance verdict (2026-11-19): the stored Chapter I is relevant and in
-   active use.** It is the authoritative local rules baseline for this
-   group's rule-change-focused SEM vehicle modelling (the model has to stay
-   compliant while the rules change — A4 goal G-07 / objective O-08), and the
-   A4 rule-change analysis builds its CR-1…CR-7 lower bound directly on it.
-   That lower bound is an honest one: the full 2026-vs-2027 diff was not
-   possible and the 2027 Chapter IV was not readable at analysis time. For the
-   Chapter I scope the relevance question is therefore answered conclusively;
-   acquiring the remaining chapters stays a team task, already tracked above
-   and in [the A6 contract](assignments/a6_system_model_v2/assignment.md#open).
+2. **Poland 2027 event parameters** await the event-specific Chapter II
+   and any organiser camera or telemetry instructions. The model tracks
+   these inputs under `SR-ADC-110`.
+   [A6 open verification and event inputs](assignments/a6_version2/assignment.md#open)
 3. The whole A3 PDF is AI-generated: the disclaimer "AI generated content
    using Gemini AI" is printed in the PDF directly next to the prompt line
    ("Comparison of rule/regulation changes between 2025 Vs 2026 Vs 2027"),
@@ -176,7 +149,7 @@ repo) as orientation. One further NASA reference lives next to it in
    safety, electrical energy, vehicle platform), but it carries no
    requirements, no allocations and no functional flows. The requirement
    baseline and the functional analysis live in the A6 model
-   (`assignments/a6_system_model_v2/model/MBSE_A6_Never_Settlers.sysml`).
+   (`assignments/a6_version2/model/MBSE_A6_Never_Settlers_v2.sysml`).
 
 ## Conventions
 
@@ -184,9 +157,8 @@ repo) as orientation. One further NASA reference lives next to it in
   material are in English).
 - Folder naming (`a<number>_<short-title>/`) and element-ID schema
   (N-, G-, O-, SR-, CR-, U-): see `AGENTS.md`.
-- Git: **nobody pushes except the repository owner**; no history rewriting;
-  `.sysml` files are intentionally *not* ignored — model files belong in
-  Git (required by the A4 change process).
+- Git: the repository owner authorises remote pushes. Use fast-forward
+  pushes and track `.sysml` model files in Git.
 
 ## Rights notice
 

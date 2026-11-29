@@ -13,12 +13,13 @@ README — read in this order:
 
 | Path | Content |
 |---|---|
-| `assignments/<id>/` | One folder per **group** assignment. `<id>` = `a<number>_<short-title>`, lowercase snake_case, e.g. `assignments/a3_sem_rule_change_analysis/`. |
+| `assignments/<id>/` | Folders for **group** assignment artifacts and documented revisions. `<id>` = `a<number>_<short-title>`, lowercase snake_case, e.g. `assignments/a3_sem_rule_change_analysis/`. |
 | `assignments/<id>/model/` | SysML model files of that assignment (textual SysML v2, `.sysml`). One exception: the A4 folder holds only `README.md` — the A4 model file is a documented gap and must **not** be fabricated (see `misc/INVENTORY.md` §3.1). |
 | `assignments/<id>/assignment.md` | Contract of record for the assignment: Required / Delivered / Open / Sources, each line marked high / medium / low confidence. |
 | `assignments/a3_sem_rule_change_analysis/model/` | The canonical A3 model assets: `MBSE_A3_Never_Settlers_model.sysml` (textual SysML v2 export) plus its PNG and SVG renderings. |
 | `course_material/scripts/` | Lecture scripts `MBSE4B_0_Course-Intro.pdf` … `MBSE4B_5_Architecting+Modelling.pdf`. |
-| `course_material/shell_eco/` | Local copy of the official Shell Eco-marathon 2027 rules, **Chapter I** (season rulebook). Chapters II and IV are referenced by the A6 contract but are **not** stored in this repository. |
+| `assignments/a6_version2/` | Current A6 model and assignment document for Poland 2027 ADC. |
+| `course_material/shell_eco/` | SEM rule references. See [Project configuration](README.md#project-configuration) for editions and applicability. |
 | `misc/` | Cross-assignment references (`NASA_MBSE_a5_Cheat_Sheet1.pdf`, `NASA_Systems_Modeling_Handbook_Kurzfassung.pdf`) and `INVENTORY.md` (provenance & decision log). |
 | `misc/VERIFICATION.md` | Recorded verification runs — the documented results of `verify_repo.sh` executions. |
 | `misc/verify_repo.sh` | Re-runnable integrity checks for the documented repo state. Agents: run `bash misc/verify_repo.sh` from any working directory to re-verify the state (9 checks; exit code 0 = all pass). |
@@ -65,7 +66,7 @@ to the element, never a new ID.
 
 **Don't**
 
-- **Never push** — only the repository owner pushes to GitHub.
+- Push to GitHub only with explicit authorisation from the repository owner for the task.
 - No secrets, private data or third-party personal data in the repo.
 - Never rewrite, rebase or force-push Git history.
 - Never invent content to fill a gap — document the gap instead

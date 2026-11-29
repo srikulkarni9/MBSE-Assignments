@@ -62,7 +62,7 @@ fi
 
 # (d) assignments/ holds exactly the canonical group-assignment folders; every
 #     folder name follows a<n>_<slug> (no spaces) and carries an assignment.md
-assign_expected="$(printf 'a3_sem_rule_change_analysis\na4_problem_understanding_and_model\na6_system_model_v2\n' | sort)"
+assign_expected="$(printf 'a3_sem_rule_change_analysis\na4_problem_understanding_and_model\na6_system_model_v2\na6_version2\n' | sort)"
 assign_entries="$(find assignments -mindepth 1 -maxdepth 1 -printf '%f\n' 2>/dev/null | sort)"
 d_problems=""
 while IFS= read -r entry; do
@@ -89,7 +89,7 @@ done <<EOF
 $assign_expected
 EOF
 if [ -z "$d_problems" ]; then
-  pass "(d) assignments/ contains exactly the 3 group-assignment folders (a3_sem_rule_change_analysis, a4_problem_understanding_and_model, a6_system_model_v2); every name matches a<n>_<slug> without spaces and has an assignment.md"
+  pass "(d) assignments/ contains the 4 canonical group-assignment folders (including both A6 baselines); every name matches a<n>_<slug> without spaces and has an assignment.md"
 else
   fail "(d) assignments/ layout deviates:${d_problems}expected exactly: $(echo "$assign_expected" | tr '\n' ' ')"
 fi
@@ -103,6 +103,7 @@ CONTRACT_FILES=(README.md AGENTS.md HISTORY.md \
   assignments/a3_sem_rule_change_analysis/assignment.md \
   assignments/a4_problem_understanding_and_model/assignment.md \
   assignments/a4_problem_understanding_and_model/model/README.md \
+  assignments/a6_version2/assignment.md \
   misc/VERIFICATION.md)
 files_ok=1
 for f in "${CONTRACT_FILES[@]}"; do
@@ -110,7 +111,7 @@ for f in "${CONTRACT_FILES[@]}"; do
 done
 abs_hits="$(grep -rn -- '/home/edgar' "${CONTRACT_FILES[@]}" 2>/dev/null || true)"
 if [ "$kw_ok" -eq 1 ] && [ "$files_ok" -eq 1 ] && [ -z "$abs_hits" ]; then
-  pass "(e) README keywords ('never settlers', 'kotar.app', 'SysOn', cheat-sheet ref) each found; no '/home/edgar' in any of the 7 contract files"
+  pass "(e) README keywords ('never settlers', 'kotar.app', 'SysOn', cheat-sheet ref) each found; no '/home/edgar' in any of the ${#CONTRACT_FILES[@]} contract files"
 else
   fail "(e) missing README keyword(s) and/or '/home/edgar' hit(s) and/or missing contract file(s) — see details above"
 fi
@@ -145,7 +146,7 @@ fi
 origin_actual="$(git rev-parse --verify -q origin/main 2>/dev/null || echo 'unavailable')"
 if git merge-base --is-ancestor origin/main HEAD 2>/dev/null; then
   ahead="$(git rev-list --count origin/main..HEAD 2>/dev/null || echo 0)"
-  pass "(i) origin/main ($origin_actual) is an ancestor of the local HEAD (fast-forward history); local main is $ahead commit(s) ahead of origin/main — unpushed"
+  pass "(i) origin/main ($origin_actual) is an ancestor of the local HEAD (fast-forward history); local main is $ahead commit(s) ahead of origin/main"
 else
   fail "(i) origin/main ($origin_actual) is NOT an ancestor of the local HEAD — the local history diverged from the remote (non-fast-forward); reconcile the histories before pushing"
 fi

@@ -14,7 +14,7 @@ invented ever enters the repo.
 - Working tree: `/home/edgar/vs_code/MBSE-Assignments` (branch `main`)
 - Originals outside the repo (in `~/Downloads` and in
   `~/vs_code/infotechnik/module/mbse/`) were **never modified** — only read/copied.
-- No push was performed; the repository owner does the final push themselves.
+- Push history and the current authorisation convention are recorded in [HISTORY.md](../HISTORY.md) and [AGENTS.md](../AGENTS.md).
 
 ## 1. Files in `~/Downloads` with mtime ≥ 2026-11-18 19:15 (user's relevance cutoff)
 
@@ -70,6 +70,14 @@ Recorded here so the file count and the folder state stay honest (see D3).
 | `/home/edgar/Downloads/MBSE_A3_System_model_Autonomous Driving_Never_Settlers.zip` → entry `System_model_Autonomous Driving_Never_Settlers.png` | `assignments/a3_sem_rule_change_analysis/model/MBSE_A3_Never_Settlers_model.png` | `38dc8fd67ad7c2c8c64a0ae5262305f1` |
 | `/home/edgar/Downloads/MBSE_A3_System_model_Autonomous Driving_Never_Settlers.zip` → entry `System_model_Autonomous Driving_Never_Settlers.svg` | `assignments/a3_sem_rule_change_analysis/model/MBSE_A3_Never_Settlers_model.svg` | `1de41bf0407552bc2d5bb79917deacaa` |
 | owner download, rendered via Firefox (PDF metadata: Creator `Mozilla Firefox 156.0`, creation date 2026-11-18 22:58:38 CET) and placed by the owner directly into the repo; the downloaded source file was **not identifiable** in `~/Downloads` on 2026-11-19 | `course_material/shell_eco/Shell Eco-marathon 2027 Official Rules, Chapter I - shell-eco-marathon-2027-official-rules-chapter-one.pdf` | `269ad7ea68d2b7d39381a83af040e7dd` |
+| Rule PDF supplied by the user in the repository on 2026-11-29 | `course_material/shell_eco/SEM Poland Chapter II Rules 2026 - shell-eco-marathon-poland-2026-chapter-two-rules.pdf` | `f0aaa6e04954a8bf197f04655a9a6f87` |
+| Rule PDF supplied by the user in the repository on 2026-11-29 | `course_material/shell_eco/Shell Eco-Marathon 2025 Championship Series Rules, Chapter 3 - shell-eco-marathon-2025-championship-series-rules-chapter-iii.pdf` | `4799b0d4d45c7524b79dde77bbc70820` |
+| Rule PDF supplied by the user in the repository on 2026-11-29 | `course_material/shell_eco/Shell Eco-marathon 2027 Official Rules, Chapter IV_ Autonomous Driving Competition - shell-eco-marathon-twenty-twentyseven-autonomous-competition-rules-chapter-iv-final-tagged.pdf` | `caaa0c29ba9490313bac0863d04e6636` |
+
+**A6 revision artifacts (2026-11-29):**
+
+- `assignments/a6_version2/assignment.md` — assignment revision and source register based on the A6 brief, the original A6 artifacts and the supplied rule editions.
+- `assignments/a6_version2/model/MBSE_A6_Never_Settlers_v2.sysml` — derived from the original A6 SysML export. Applicability is recorded in the revision contract.
 
 **Moved (not copied) inside the repo:**
 
@@ -92,12 +100,8 @@ Recorded here so the file count and the folder state stay honest (see D3).
 
 ## 3. Documented gaps (honest state — nothing invented, nothing backfilled)
 
-The numbered entries below record the initial inventory. In the working tree
-on 2026-11-18, the user supplied an A3 textual model export and a 2027 Chapter I
-PDF. The A6 report and model use these inputs and the official 2027 Chapter
-IV. The original A4 model file remains outstanding. The A6 category, energy
-class, event details and verification gaps are listed in
-[the A6 contract](../assignments/a6_system_model_v2/assignment.md#open).
+Current A6 open items are recorded in
+[the Poland 2027 A6 contract](../assignments/a6_version2/assignment.md#open).
 
 1. **The A4 SysML model file is still missing — other model files exist.**
    The SysML model referenced in `MBSE_A4_Never_Settlers.pdf`
@@ -109,13 +113,9 @@ class, event details and verification gaps are listed in
    `.sysml`, `.sysmlx`, `.xmi` or `.kerml` file exists anywhere on this
    machine" — was true on 2026-11-18 and is stale since: the repo now holds
    the A3 model export and the A6 model.)*
-2. **The complete rulebook is not in the repo.** The 2027 **Chapter I** is
-   available locally (`course_material/shell_eco/`). The event-specific
-   **Chapter II** and the **Chapter IV** (Autonomous Driving Competition)
-   are referenced by the A6 contract and were consulted from the publisher's
-   site, but they are **not** stored in this repository — so no claim about
-   the complete rule set can be made from the repo alone. The A3 rule-change
-   analysis still has to work from the A3 PDF and its cited sources.
+2. **Poland 2027 event rules.** The supplied Chapter II applies to Poland
+   2026. Poland 2027 Chapter II and any event-specific camera or telemetry
+   instructions are pending inputs for A6. See [SR-ADC-110 and sources](../assignments/a6_version2/assignment.md#open).
 3. **The A3 PDF is AI-generated as a whole — not only its "2027 Rules"
    column.** The PDF itself carries the disclaimer *"AI generated content
    using Gemini AI"*, printed directly next to the prompt line
@@ -128,7 +128,7 @@ class, event details and verification gaps are listed in
    safety, electrical energy, vehicle platform) but carries no requirements,
    no allocations and no functional flows. The requirement baseline and the
    functional analysis live in the A6 model
-   (`assignments/a6_system_model_v2/model/MBSE_A6_Never_Settlers.sysml`).
+   (`assignments/a6_version2/model/MBSE_A6_Never_Settlers_v2.sysml`).
 
 ## 4. Documented decisions
 
@@ -163,13 +163,12 @@ class, event details and verification gaps are listed in
   artifacts, §1 rows 4 and 6).
 - **D7 — `*.sysml` is NOT ignored in `.gitignore`.** Assignment A4 explicitly
   requires keeping model files in Git for history and diffs.
-- **D8 — No push by this session; the owner performs the push.** The
+- **D8 — The November 19 pushes were performed by the repository owner.** The
   repository owner pushed commit `d63ce6f` ("initial folder structure &
   assignment 6", 2026-11-19 00:52 CET) themselves and later also pushed the
   session's consolidation commit `cd95afa` themselves (2026-11-19 02:32:42
   CET; evidence: raw remote reflog + the owner's note `temp.txt`).
-  `origin/main` is therefore an ancestor of the local `HEAD`; this session
-  never pushes and never rewrites history.
+  `origin/main` is therefore an ancestor of the local `HEAD`; the November 19 session delegated its pushes to the owner. The current push convention is in [AGENTS.md](../AGENTS.md).
 - **D9 — Commit author convention.** The 2026-11-18 session commits
   (`c464124`, `92e94b5`, `d4614d0`, `bed4efd`, `4739c9d`, `3ac349c`,
   `b2dd5aa`) used the author and committer identity
@@ -226,20 +225,8 @@ class, event details and verification gaps are listed in
   The A6 deliverables themselves (`assignments/a6_system_model_v2/MBSE_A6_Never_Settlers.pdf`
   and `model/MBSE_A6_Never_Settlers.sysml`) were **not** touched — they
   remain byte-identical to commit `d63ce6f`.
-- **D14 — Rulebook coverage is Chapter I only.** The repo stores the 2027
-  Chapter I under `course_material/shell_eco/`. Chapter II (event-specific
-  values) and Chapter IV (Autonomous Driving Competition) are referenced by
-  the A6 contract but are not stored, so no repo document claims the
-  complete rule set is present. The three open decisions — event, vehicle
-  category and energy class — are documented in `README.md` and in the A6
-  contract (Open section).
-  **Relevance verdict (2026-11-19): the stored Chapter I is relevant and in
-  active use.** It is the authoritative local rules baseline for this
-  group's rule-change-focused SEM vehicle modelling (the model has to stay
-  compliant while the rules change — A4 goal G-07 / objective O-08), and the
-  A4 rule-change analysis builds its CR-1…CR-7 lower bound directly on it.
-  That lower bound is an honest one: the full 2026-vs-2027 diff was not
-  possible and the 2027 Chapter IV was not readable at analysis time. For the
-  Chapter I scope the relevance question is therefore answered conclusively;
-  acquiring the remaining chapters stays a team task, already tracked in
-  `README.md` (Known gaps item 2) and in the A6 contract (Open section).
+- **D14 — Rule editions applicable to A6.** 2027 Chapters I and IV govern
+  the Prototype Battery Electric entry in the Poland 2027 ADC. Poland 2026
+  Chapter II and 2025 Championship Series Chapter III are historical
+  references. Poland 2027 Chapter II supplies the outstanding event
+  settings. [A6 sources and scope](../assignments/a6_version2/assignment.md#sources)

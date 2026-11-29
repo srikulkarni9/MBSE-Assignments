@@ -32,6 +32,7 @@ the state changes.
 | 2026-11-19 | Review-findings repair round — one commit `2ec3bda` (parent `cd95afa`), **no push**: the 8 verified review findings M1-M8 repaired across 7 files (truth/staleness fixes in `HISTORY.md`, `misc/INVENTORY.md`, the A3 and A4 assignment files; the check-(d) presence assertion restored in `misc/verify_repo.sh`; `misc/VERIFICATION.md` Run 6) | `2ec3bda`; `misc/VERIFICATION.md` run 6 | high |
 | 2026-11-19 | History-truthfulness and self-record round — this commit (parent `2ec3bda`), **no push**: the two remaining present-tense `origin/main` claims of the chronology converted to dated past tense (the 2026-11-18 19:37 CET row and the 2026-11-19 00:52 CET row); the review-findings repair round and this round recorded here; the Current-status heading extended; the `misc/INVENTORY.md` run/date line extended; re-verification run 7 appended to `misc/VERIFICATION.md` | parent: `2ec3bda`; this commit = `git log --oneline -1`; `misc/VERIFICATION.md` run 7 | high |
 | 2026-11-19 | Final-review closure round — this commit (parent `01d3f08`), **no push**: the one closable critical of the final review (the still unanswered relevance of the stored Shell Eco-marathon PDF) is closed with a conclusive, dated verdict — added inside README Known gaps item 2 and mirrored in `misc/INVENTORY.md` §4 D14; one Sources bullet for the local 2027 Chapter I PDF added to the A4 `assignment.md`; re-verification run 8 appended to `misc/VERIFICATION.md` | parent: `01d3f08`; this commit = `git log --oneline -1`; `misc/VERIFICATION.md` run 8 | high |
+| 2026-11-29 | Confirmed Poland 2027 ADC, Prototype and Battery Electric. Recorded the supplied rules in commit `71dcbc1` and added the revised Assignment 6 document and model under `assignments/a6_version2/`. The original A6 artifacts remain in their original folder. The repository maintainer explicitly requested a fast-forward push to the existing remote for this task. | Maintainer instruction, 2026-11-29 (team chat); [A6 contract](assignments/a6_version2/assignment.md); [verifier run](misc/VERIFICATION.md#run-9--poland-2027-a6-baseline-2026-11-29) | high |
 
 ## Assumption on record (not a fact)
 
@@ -48,7 +49,7 @@ the state changes.
   the group. Source: `misc/INVENTORY.md` §3 (gaps 1–3); user message of
   2026-11-18.
 
-## Current status (as of 2026-11-19, after the consolidation commit cd95afa + review-findings repair 2ec3bda + the history truthfulness/self-record fix 01d3f08 + this final-review closure round)
+## Current status (as of 2026-11-29)
 
 - **A3:** analysis PDF is in the repo; whether it is the delivered group
   result or provided material is not provable from the file alone — both
@@ -62,17 +63,15 @@ the state changes.
   submission/analysis document (reading D11, medium confidence); the SysML
   model file is **missing** (never exported) — export guide in
   `assignments/a4_problem_understanding_and_model/model/README.md`.
-- **A6:** [submission document and SysML v2 model](assignments/a6_system_model_v2/assignment.md#delivered)
-  prepared for team submission; the three open decisions (event, vehicle
-  category, energy class) are documented in `README.md` and in the contract.
+- **A6:** [Current assignment and model](assignments/a6_version2/assignment.md)
+  for Poland 2027 ADC, Prototype and Battery Electric. Poland 2027 Chapter II
+  and applicable organiser instructions are pending. The [original A6
+  report and model](assignments/a6_system_model_v2/assignment.md#delivered)
+  record the earlier baseline.
 - **A1/A2/A5:** no artifacts on this machine; no folders invented
   (`misc/INVENTORY.md` §4 D2).
-- **Git:** local `main` and `origin/main` were both at the consolidation
-  commit `cd95afa` (parent `d63ce6f`) — the owner pushed it personally on
-  2026-11-19 02:32:42 CET. The number of unpushed local commits is
-  `git rev-list --count origin/main..HEAD` (0 as of commit `cd95afa`).
-  **No push performed by this session** — the repository owner pushes
-  personally.
+- **Git:** the maintainer authorised the November 29 remote update for
+  this task. Verify the remote head with `git ls-remote origin refs/heads/main`.
 - **Open gaps:** see `misc/INVENTORY.md` §3 and the Open sections of the
   `assignment.md` files. The documented repo state can be re-verified
   at any time with `bash misc/verify_repo.sh`
