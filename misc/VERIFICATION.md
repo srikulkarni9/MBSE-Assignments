@@ -302,6 +302,20 @@ actual grep pattern lives in `misc/verify_repo.sh`.
   telemetry instructions remain pending under `SR-ADC-110`.
   Physical tests are listed in the model and remain planned.
 
+## Run 10 — Agreed rule editions and A6 report (2026-11-29)
+
+- **Repository checks:** 9/9 passed, exit code 0, at clean local commit
+  `01f64cb`. The revision was a fast-forward from `8f7e053`.
+- **Model validation:** sysmlv2tool v1.2.0 and the standard library pinned in
+  Run 9 reported no errors. All 26 system requirement IDs match Run 9.
+  The revised event requirement and attempt rules were checked against
+  Chapter II Arts. 237–242 and Chapter IV. The Chapter III scope was
+  checked against Arts. 300–305.
+- **PDF:** The five A4 pages were rendered and reviewed. Text extraction
+  recovered all 26 model requirement IDs, the Poland course and session
+  settings, and the three functional flows. The assignment's local links
+  resolve. A3, A4, the original A6 and the four source rule PDFs match Run 9.
+
 ## Intentionally open gap (documented, NOT a failure)
 
 The A4 SysML model file `MBSE_A4_Never_Settlers_model.sysml` is **not**
