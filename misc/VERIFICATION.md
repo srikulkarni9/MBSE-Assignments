@@ -285,6 +285,23 @@ actual grep pattern lives in `misc/verify_repo.sh`.
   asset and every model file were **not** touched. The A4 model file was
   neither created nor extracted — that gap stays documented and open.
 
+## Run 9 — Poland 2027 A6 baseline (2026-11-29)
+
+- **Repository checks:** 9/9 passed, exit code 0, at clean local commit
+  `0912442c4d0eaa61f0bfd3fb0422c430e703ac4d`. Remote tracking ref
+  `origin/main` was `d19d4ef` and local `main` was two commits ahead.
+- **Check-set changes:** (d) includes both A6 artifact folders, and (e)
+  includes the revision's assignment document.
+- **Model validation:** [sysmlv2tool v1.2.0](https://github.com/Fabi303/sysmlv2tool/releases/tag/v1.2.0)
+  reported no errors for the revised model with its matching
+  [SysML standard library](https://github.com/Systems-Modeling/SysML-v2-Release/tree/b48c37f3bc5702bc4dfce9ce2b7e454720c7c2fb/sysml.library).
+  All 26 system requirements have a parent, allocation, source and planned
+  verification. Local source links resolve. The original A6 artifacts
+  match the preceding repository baseline.
+- **Event inputs:** Poland 2027 Chapter II and any organiser camera or
+  telemetry instructions remain pending under `SR-ADC-110`.
+  Physical tests are listed in the model and remain planned.
+
 ## Intentionally open gap (documented, NOT a failure)
 
 The A4 SysML model file `MBSE_A4_Never_Settlers_model.sysml` is **not**
