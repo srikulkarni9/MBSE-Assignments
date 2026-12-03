@@ -62,7 +62,7 @@ fi
 
 # (d) assignments/ holds exactly the canonical group-assignment folders; every
 #     folder name follows a<n>_<slug> (no spaces) and carries an assignment.md
-assign_expected="$(printf 'a3_sem_rule_change_analysis\na4_problem_understanding_and_model\na6_system_model_v2\na6_version2\n' | sort)"
+assign_expected="$(printf 'a3_sem_rule_change_analysis\na4_problem_understanding_and_model\na6_system_model_v2\na6_version2\na7_stakeholder_review\n' | sort)"
 assign_entries="$(find assignments -mindepth 1 -maxdepth 1 -printf '%f\n' 2>/dev/null | sort)"
 d_problems=""
 while IFS= read -r entry; do
@@ -89,7 +89,7 @@ done <<EOF
 $assign_expected
 EOF
 if [ -z "$d_problems" ]; then
-  pass "(d) assignments/ contains the 4 canonical group-assignment folders (including both A6 baselines); every name matches a<n>_<slug> without spaces and has an assignment.md"
+  pass "(d) assignments/ contains the 5 canonical group-assignment folders (including both A6 baselines and A7); every name matches a<n>_<slug> without spaces and has an assignment.md"
 else
   fail "(d) assignments/ layout deviates:${d_problems}expected exactly: $(echo "$assign_expected" | tr '\n' ' ')"
 fi
@@ -104,6 +104,7 @@ CONTRACT_FILES=(README.md AGENTS.md HISTORY.md \
   assignments/a4_problem_understanding_and_model/assignment.md \
   assignments/a4_problem_understanding_and_model/model/README.md \
   assignments/a6_version2/assignment.md \
+  assignments/a7_stakeholder_review/assignment.md \
   misc/VERIFICATION.md)
 files_ok=1
 for f in "${CONTRACT_FILES[@]}"; do

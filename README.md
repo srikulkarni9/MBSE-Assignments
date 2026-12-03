@@ -34,6 +34,7 @@ the layout tree and `misc/INVENTORY.md` §4 D2).
 | A4 — SysML model file | **Missing** — `MBSE_A4_Never_Settlers_model.sysml` was never exported; see `assignments/a4_problem_understanding_and_model/model/README.md` |
 | A6 — Original submission baseline | [Report and original SysML v2 model](assignments/a6_system_model_v2/assignment.md#delivered) |
 | A6 — Poland 2027 ADC baseline | [Assignment 6 revision and SysML v2 model](assignments/a6_version2/assignment.md#delivered) · [Report PDF](assignments/a6_version2/MBSE_A6_Never_Settlers_v2.pdf) |
+| A7 — Stakeholder review | [Review model and presenter PDFs](assignments/a7_stakeholder_review/assignment.md#delivered) |
 
 ## Project configuration
 
@@ -76,11 +77,17 @@ for qualified Urban Concept teams (Arts. 300–305).
 │   │   ├── assignment.md
 │   │   └── model/
 │   │       └── MBSE_A6_Never_Settlers.sysml
-│   └── a6_version2/           ← Poland 2027 ADC baseline
-│       ├── MBSE_A6_Never_Settlers_v2.pdf
+│   ├── a6_version2/           ← Poland 2027 ADC baseline
+│   │   ├── MBSE_A6_Never_Settlers_v2.pdf
+│   │   ├── assignment.md
+│   │   └── model/
+│   │       └── MBSE_A6_Never_Settlers_v2.sysml
+│   └── a7_stakeholder_review/
 │       ├── assignment.md
+│       ├── MBSE_A7_Live_Cues.pdf
+│       ├── MBSE_A7_Presenter_Playbook.pdf
 │       └── model/
-│           └── MBSE_A6_Never_Settlers_v2.sysml
+│           └── MBSE_A7_Never_Settlers.sysml
 ├── course_material/
 │   ├── scripts/               ← lecture scripts MBSE4B_0 … MBSE4B_5
 │   └── shell_eco/             ← 4 rule PDFs (2027 I and IV, Poland 2026 II, 2025 III)

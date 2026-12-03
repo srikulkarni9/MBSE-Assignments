@@ -26,8 +26,8 @@ script working as intended, not a defect:
   it turns red only if the remote is force-updated or the local history is
   rewritten. The ahead-count is reported informationally — no remote SHA and
   no minimum ahead-count is asserted any more.
-- check (d) checks the four documented artifact folders under `assignments/`,
-  including both A6 baselines, and their `assignment.md` files.
+- check (d) checks the five documented artifact folders under `assignments/`,
+  including both A6 baselines and A7, and their `assignment.md` files.
 
 Needle note: check (e) documents the absolute-path needle as
 `/home/<username>` to keep this documentation from self-matching; the
@@ -325,3 +325,13 @@ counted as a FAIL by any check and must not be invented or fabricated.
 Details and the export guide:
 `assignments/a4_problem_understanding_and_model/model/README.md`;
 provenance and decision trail: `misc/INVENTORY.md` §3.1 and §4.
+
+## Run 10 — A7 stakeholder review (2026-12-03)
+
+- Check (d) includes the A7 folder. Check (e) includes its contract.
+- On the clean source checkout, check (a) already failed because the tracked
+  `MBSE4B_6_ConceptSelection.pdf` is outside the verifier's six-script list.
+  The A7 verifier run before commit passed (b)–(g) and (i). Check (h)
+  reported the pending A7 changes as expected.
+- A7-specific checks are recorded in the
+  [delivery contract](../assignments/a7_stakeholder_review/assignment.md#delivered).

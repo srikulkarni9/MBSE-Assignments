@@ -34,6 +34,7 @@ the state changes.
 | 2026-11-19 | Final-review closure round — this commit (parent `01d3f08`), **no push**: the one closable critical of the final review (the still unanswered relevance of the stored Shell Eco-marathon PDF) is closed with a conclusive, dated verdict — added inside README Known gaps item 2 and mirrored in `misc/INVENTORY.md` §4 D14; one Sources bullet for the local 2027 Chapter I PDF added to the A4 `assignment.md`; re-verification run 8 appended to `misc/VERIFICATION.md` | parent: `01d3f08`; this commit = `git log --oneline -1`; `misc/VERIFICATION.md` run 8 | high |
 | 2026-11-29 | Confirmed Poland 2027 ADC, Prototype and Battery Electric. Recorded the supplied rules in commit `71dcbc1` and added the revised Assignment 6 document and model under `assignments/a6_version2/`. The original A6 artifacts remain in their original folder. The repository maintainer explicitly requested a fast-forward push to the existing remote for this task. | Maintainer instruction, 2026-11-29 (team chat); [A6 contract](assignments/a6_version2/assignment.md); [verifier run](misc/VERIFICATION.md#run-9--poland-2027-a6-baseline-2026-11-29) | high |
 | 2026-11-29 | Applied the four latest available rule editions as agreed by the project team and professor, incorporated the Poland ADC settings into `SR-ADC-110` and added the version 2 report PDF. The maintainer authorised a push to the existing remote. | Maintainer instruction, 2026-11-29 (team chat); [A6 scope and deliverables](assignments/a6_version2/assignment.md) | high |
+| 2026-12-03 | Prepared the A7 stakeholder review from A6 v2 with a SysML model, an official Chapter IV comparison for the sector stop, and two internal presenter PDFs. The maintainer will rehearse the views in Kotar. | [A7 contract](assignments/a7_stakeholder_review/assignment.md) and maintainer instruction, 2026-12-03 | high |
 
 ## Assumption on record (not a fact)
 
@@ -50,7 +51,7 @@ the state changes.
   the group. Source: `misc/INVENTORY.md` §3 (gaps 1–3); user message of
   2026-11-18.
 
-## Current status (as of 2026-11-29)
+## Current status (as of 2026-12-03)
 
 - **A3:** analysis PDF is in the repo; whether it is the delivered group
   result or provided material is not provable from the file alone — both
@@ -69,6 +70,7 @@ the state changes.
   agreed Poland Chapter II track and timing settings. The [original A6
   report and model](assignments/a6_system_model_v2/assignment.md#delivered)
   record the earlier baseline.
+- **A7:** [Stakeholder review model and presenter PDFs](assignments/a7_stakeholder_review/assignment.md). The maintainer's Kotar rehearsal is pending.
 - **A1/A2/A5:** no artifacts on this machine; no folders invented
   (`misc/INVENTORY.md` §4 D2).
 - **Git:** the maintainer authorised the November 29 remote update for

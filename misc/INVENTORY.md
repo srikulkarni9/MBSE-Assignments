@@ -80,6 +80,12 @@ Recorded here so the file count and the folder state stay honest (see D3).
 - `assignments/a6_version2/MBSE_A6_Never_Settlers_v2.pdf` — report based on the revised assignment and SysML requirements.
 - `assignments/a6_version2/model/MBSE_A6_Never_Settlers_v2.sysml` — derived from the original A6 SysML export. Applicability is recorded in the revision contract.
 
+**A7 review artifacts (2026-12-03):**
+
+- [Review contract](../assignments/a7_stakeholder_review/assignment.md) records the maintainer's scope and rule sources.
+- [Review SysML](../assignments/a7_stakeholder_review/model/MBSE_A7_Never_Settlers.sysml) derives from A6 v2 and adds selected review views, a rule-change trace, a compute decision and evidence plans.
+- [Live Cues](../assignments/a7_stakeholder_review/MBSE_A7_Live_Cues.pdf) and [Presenter Playbook](../assignments/a7_stakeholder_review/MBSE_A7_Presenter_Playbook.pdf) were exported from one storybook. The playbook includes the editable source as a PDF attachment.
+
 **Moved (not copied) inside the repo:**
 
 - `MBSE_A3_Never_Settlers_SEM_Analysis.pdf` — moved with `git mv` from the repo
@@ -103,6 +109,8 @@ Recorded here so the file count and the folder state stay honest (see D3).
 
 Current A6 open items are recorded in
 [the Poland 2027 A6 contract](../assignments/a6_version2/assignment.md#open).
+A7 rehearsal and review evidence are tracked in
+[the A7 contract](../assignments/a7_stakeholder_review/assignment.md#open).
 
 1. **The A4 SysML model file is still missing — other model files exist.**
    The SysML model referenced in `MBSE_A4_Never_Settlers.pdf`
