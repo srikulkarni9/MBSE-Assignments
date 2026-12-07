@@ -110,15 +110,18 @@ ID sets by package, with 22 requirements in `VehicleBaseline` and four in
 ## Open
 
 - **Kotar rehearsal.** The browser access host was unavailable for this
-  run. Open the six named views in order and confirm five Structure Trees
-  and one Actions view, presenter-size readability, each requirements
-  group's expansion and alias navigation, and the F1 zoom and stop evidence
-  while keeping Actions open. Check the two compute alternatives side by
-  side and deliver the spoken close without switching views. Time the
-  complete route. For deployments that require selecting diagram types
-  manually, use the model outline to locate the exposed elements. Kotar's
-  published FAQ lists direct rendering of textual views as a roadmap item.
-  *(high — observed access failure, deployment behaviour pending rehearsal)*
+  run. In Kotar 1.2, open the diagram type menu, choose **Show a view
+  usage…**, then select `NeverSettlersA7::ModelViews::reviewStart` and click
+  **Show**. Use the same menu to load the remaining views in route order
+  and check the diagram type in the table for each view. Confirm readability
+  at presentation size, each requirements group's expansion and alias
+  navigation, and the F1 zoom and stop evidence while keeping Actions open.
+  Check the two compute alternatives side by side and deliver the spoken
+  close without switching views. Time the complete route. If **Show a view
+  usage…** is unavailable, check the installed version and use the model
+  outline and diagram filters to locate the exposed elements. *(high —
+  observed access failure and Kotar 1.2 release notes, deployment behaviour
+  pending rehearsal)*
 - **Event inputs.** Reconfirm `SR-ADC-110` against the official Poland 2027
   event instructions when available, including briefing, any continuation
   limit, camera and telemetry. *(medium — provisional Poland 2026 basis
@@ -144,5 +147,5 @@ ID sets by package, with 22 requirements in `VehicleBaseline` and four in
   and the [organiser’s Poland event page](https://www.shellecomarathon.com/programme/poland-2027-mileage-challenge.html).
   *(high for edition contents, medium for Poland 2027 planning inputs)*
 - [Kotar Getting Started](https://github.com/planetaryutilities/kotar-support/wiki/Getting-Started#9-view-the-model-graphically)
-  and [Kotar FAQ on textual views](https://github.com/planetaryutilities/kotar-support/wiki/FAQ#can-a-sysml-v2-view-defined-in-the-model-be-opened-directly-as-a-diagram).
+  and [Kotar 1.2 graphical editor release notes](https://github.com/planetaryutilities/kotar-support/wiki/What's-new-in-Kotar-1.2#2-graphical-editor-overhaul).
   *(high — vendor documentation)*

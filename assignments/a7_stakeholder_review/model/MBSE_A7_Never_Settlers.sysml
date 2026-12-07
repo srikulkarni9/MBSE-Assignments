@@ -206,13 +206,17 @@ package NeverSettlersA7 {
 
         part def 'Autonomous Vehicle' :> VehicleBoundary {
             part PerceptionSystem : Perception {
-                doc /* Course-facing sensors and perception processing build a scene estimate from course cues and motion feedback. */
+                doc /* Course-facing sensors and perception processing build a scene estimate from course cues and motion feedback.
+                   The F1 allocation assigns driveCourse.perceive here. The scene port feeds AutonomousControlSystem.scene. */
             }
             part AutonomousControlSystem : AutonomousControl {
-                doc /* The onboard ICS uses the scene and feedback to plan path and speed and command vehicle motion. */
+                doc /* The onboard ICS uses the scene and feedback to plan path and speed and command vehicle motion.
+                   The F1 allocations assign driveCourse.plan and driveCourse.commandMotion here.
+                   The motionCommand port feeds VehicleMotionSystem.autonomousCommand. */
             }
             part VehicleMotionSystem : VehicleMotionControl {
-                doc /* Steering, traction and braking act on commands under the current authority and feed back vehicle motion. */
+                doc /* Steering, traction and braking act on commands under the current authority and feed back vehicle motion.
+                   The F1 allocation assigns driveCourse.actOnRoad here. */
             }
             part SafetySystem : SafetyMonitoring {
                 doc /* The driver controls and external shutdown feed monitoring for authority release and independent energy isolation. */
@@ -873,10 +877,10 @@ package NeverSettlersA7 {
             render Views::asTreeDiagram;
         }
         view subsystemOverview : StandardViewDefinitions::GeneralView {
-            doc /* Vehicle Subsystems. Open the six logical parts of vehicleDesign. Trace the existing
-               allocations and connections from perceive through the scene estimate, planning and
-               motion commands to steering, traction and braking. Use the existing interfaces and
-               part documentation to explain how motion, safety, power and platform fit together. */
+            doc /* Vehicle Subsystems. Open the six logical parts of vehicleDesign. Use the PerceptionSystem,
+               AutonomousControlSystem and VehicleMotionSystem documentation to trace the existing F1 allocations
+               and connections from scene estimate to planning, motion commands, steering, traction and braking.
+               Use the other part documentation to explain how safety, power and platform fit together. */
             expose LogicalModel::vehicleDesign;
             expose LogicalModel::vehicleDesign::PerceptionSystem;
             expose LogicalModel::vehicleDesign::AutonomousControlSystem;
