@@ -335,3 +335,20 @@ provenance and decision trail: `misc/INVENTORY.md` §3.1 and §4.
   reported the pending A7 changes as expected.
 - A7-specific checks are recorded in the
   [delivery contract](../assignments/a7_stakeholder_review/assignment.md#delivered).
+
+## Run 11 — A7 stakeholder review Version 2 (2026-12-07)
+
+- **Repository checks.** `bash misc/verify_repo.sh` returned exit code 1
+  with 8/9 checks passing at clean local commit `22e62e3`. The same
+  pre-existing failure in (a) was reproduced on the clean starting commit
+  `6b82d37`. The script expects six lecture PDFs and also finds the tracked
+  `MBSE4B_6_ConceptSelection.pdf`. The A7 verifier run before commit also
+  reported the pending working-tree changes under (h). Check (h) passed
+  after the commit.
+- **Model and PDFs.** Spec42 0.64.0 reported zero diagnostics. The six
+  diagram projections resolved in live order. The requirements projection
+  and semantic export showed 26 aliases bound to the 26 original
+  requirements. Both PDF exports matched the embedded Storybook on all
+  seven titles and cues and all six view names. All five pages were rendered
+  and reviewed. See the [A7 Version 2 contract](../assignments/a7_stakeholder_review/assignment.md#checks-performed)
+  for the baseline comparison and the open Kotar rehearsal.
