@@ -205,12 +205,24 @@ package NeverSettlersA7 {
         }
 
         part def 'Autonomous Vehicle' :> VehicleBoundary {
-            part PerceptionSystem : Perception;
-            part AutonomousControlSystem : AutonomousControl;
-            part VehicleMotionSystem : VehicleMotionControl;
-            part SafetySystem : SafetyMonitoring;
-            part ElectricalEnergySystem : ElectricalEnergy;
-            part VehiclePlatform : VehicleStructure;
+            part PerceptionSystem : Perception {
+                doc /* Course-facing sensors and perception processing build a scene estimate from course cues and motion feedback. */
+            }
+            part AutonomousControlSystem : AutonomousControl {
+                doc /* The onboard ICS uses the scene and feedback to plan path and speed and command vehicle motion. */
+            }
+            part VehicleMotionSystem : VehicleMotionControl {
+                doc /* Steering, traction and braking act on commands under the current authority and feed back vehicle motion. */
+            }
+            part SafetySystem : SafetyMonitoring {
+                doc /* The driver controls and external shutdown feed monitoring for authority release and independent energy isolation. */
+            }
+            part ElectricalEnergySystem : ElectricalEnergy {
+                doc /* The propulsion battery and power system supply the ICS and motion systems and provide physical propulsion isolation. */
+            }
+            part VehiclePlatform : VehicleStructure {
+                doc /* The chassis and cockpit support the driver, restraint, ballast and equipment mounting. */
+            }
 
             bind course = PerceptionSystem.course;
             bind startCommand = AutonomousControlSystem.startCommand;
@@ -237,6 +249,9 @@ package NeverSettlersA7 {
         }
 
         part def ADCContext {
+            doc /* The course supplies cues and road interaction. The on-board Safety Driver supplies
+               hand-device and manual inputs and can request shutdown. Competition officials provide the
+               start signal, can request external shutdown and receive the vehicle's Autonomous State. */
             part vehicle : VehicleBoundary;
             part safetyDriver : SafetyDriver;
             part officials : CompetitionOfficials;
@@ -270,7 +285,9 @@ package NeverSettlersA7 {
             doc /* Nominal attempt, with the ICS in Autonomous State and propulsion available.
                Repeat the perceive-plan-control loop through all three sectors until the rear clears
                the finish line. Include obstacle avoidance, complete intermediate sector stops
-               and resumption. Those stops do not end Autonomous State. */
+               and resumption, retaining Autonomous State through those stops. For the sector stop,
+               follow perceive, plan, commandMotion and actOnRoad from line detection to zero speed
+               and resumption. See ★ 2027 SR-ADC-103 and checkSectorStopPosition. */
             in item courseCues : CourseCues;
             in item startSignal : StartSignal;
             in item currentAuthority : ControlAuthority;
@@ -278,25 +295,37 @@ package NeverSettlersA7 {
             out item motion : VehicleMotion = actOnRoad.motion;
 
             action perceive {
+                doc /* For a sector stop, use course cues and motion feedback to estimate the stop
+                   line and the vehicle's approach. Pass the scene estimate to plan. */
                 in item cues : CourseCues = driveCourse.courseCues;
                 in item motionFeedback : VehicleFeedback = driveCourse.feedback;
                 out item scene : SceneEstimate;
             }
             action plan {
                 doc /* Check that the start signal has arrived. Plan a path and target speed
-                   inside the course, around obstacles and to a compliant stop or finish. */
+                   inside the course, around obstacles and to a compliant stop or finish. For ★ 2027
+                   SR-ADC-103, target zero speed with the front at most 3.5 m short of the line and
+                   the whole vehicle on the approach side. Allow margin for estimation and braking
+                   variation while staying within that window. */
                 in item scene : SceneEstimate;
                 in item startCommand : StartSignal = driveCourse.startSignal;
                 out item motionPlan : MotionPlan;
             }
             action commandMotion {
+                doc /* Translate the planned approach speed into steering, traction or braking
+                   commands, using motion feedback as the car slows. */
                 in item motionPlan : MotionPlan;
                 in item motionFeedback : VehicleFeedback = driveCourse.feedback;
                 out item command : MotionCommand;
             }
             action actOnRoad {
                 doc /* Apply steering, traction and braking commands only with current
-                   Autonomous authority. Hand release or driver intervention follows F2. */
+                   Autonomous authority. At the intermediate line, brake to a complete stop then
+                   resume before the stationary time exceeds 30 s. The planned checkSectorStopPosition
+                   uses a calibrated line reference, speed trace and timed imagery. At zero speed it
+                   records the front gap and the whole vehicle envelope, then timestamps the restart.
+                   The linked requirement is ★ 2027 SR-ADC-103 (Chapter IV Art. 407(e)(ii)).
+                   Hand release or driver intervention follows F2. */
                 in item command : MotionCommand;
                 in item authority : ControlAuthority = driveCourse.currentAuthority;
                 out item motion : VehicleMotion;
@@ -638,7 +667,8 @@ package NeverSettlersA7 {
         /* Question: Which onboard compute arrangement should we integrate against?
            Selected option: CentralisedICS. Use one vehicle-powered onboard node for perception, planning and control.
            Alternative: DistributedICS. Separate perception and control onto two onboard nodes.
-           Trade-off: CentralisedICS avoids an inter-node link and its timing and stale-data dependency.
+           Trade-off: Perception and control exchange scene data locally on CentralisedICS, avoiding
+           the timing and stale-data dependency of an inter-node link.
            Check compute headroom on the shared node. DistributedICS can separate compute loads and requires
            a specified, tested response to missing or stale scene data. Both retain independent emergency isolation.
            Status: A6 v2 integration reference. Production selection and capacity evidence remain open. */
@@ -730,8 +760,9 @@ package NeverSettlersA7 {
         verification reviewOnboardControl {
             doc /* Planned inspection and demonstration. Review mounting and vehicle power, then demonstrate
                that perception, planning and control run on board during a representative attempt. For the central
-               reference, log compute headroom with representative sensor load. Reopen the architecture decision
-               if deadlines are missed. If distributed is pursued, add missing-data and stale-data fault injection. */
+               reference, run the full perception, planning and control chain under representative sensor load.
+               Log processing times and remaining margin against all processing deadlines. Reopen the
+               distributed option if any deadline is missed. If pursued, test missing or stale scene data. */
             subject testVehicle : LogicalModel::'Autonomous Vehicle';
             objective {
                 verify VehicleBaseline::onboardControl;
@@ -746,9 +777,11 @@ package NeverSettlersA7 {
             to VehicleBaseline::onboardControl, FunctionalAnalysis::driveCourse, reviewOnboardControl;
 
         comment verificationStatus
-        /* Available evidence: A6 requirements and design intent, the official Chapter IV comparison and the
-           review model's trace links. Planned physical evidence: timed track run, stop position, intervention,
-           isolation, technical inspection and electrical checks. No completed physical results are recorded here. */
+        /* Available for review: A6 v2 requirements and design intent, A7 model trace links, the
+           Chapter I and IV source records and the 2026-to-2027 Chapter IV stop comparison.
+           Planned vehicle work covers the timed track run and stop position, driver intervention and
+           emergency isolation, technical inspection and electrical checks, and onboard compute capacity.
+           No completed vehicle test results are recorded in A7. */
 
         comment reviewQuestions
         /* Confirm the run sequence and driver and organiser interfaces. Identify a missing requirement or a
@@ -757,24 +790,144 @@ package NeverSettlersA7 {
            camera or telemetry instructions and compute capacity. Record feedback against the affected model ID. */
     }
 
+    package ReviewRequirementGroups {
+        doc /* Presentation groups referencing the original baseline requirements. */
+        package 'Autonomous operation' {
+            alias 'SR-ADC-101 startAttempt' for VehicleBaseline::startAttempt;
+            alias 'SR-ADC-102 trackEnvelope' for VehicleBaseline::trackEnvelope;
+            alias '★ 2027 SR-ADC-103 sectorStop' for VehicleBaseline::'★ 2027 SR-ADC-103 sectorStop';
+            alias 'SR-ADC-104 autonomousFinish' for VehicleBaseline::autonomousFinish;
+            alias 'SR-ADC-105 onboardControl' for VehicleBaseline::onboardControl;
+            alias 'SR-ADC-110 eventParameters' for VehicleBaseline::eventParameters;
+        }
+        package 'Safety' {
+            alias 'SR-ADC-106 independentHandDevices' for VehicleBaseline::independentHandDevices;
+            alias 'SR-ADC-107 endAutonomousAuthority' for VehicleBaseline::endAutonomousAuthority;
+            alias 'SR-ADC-108 indicateAutonomousState' for VehicleBaseline::indicateAutonomousState;
+            alias 'SR-ADC-109 reportAutonomousState' for VehicleBaseline::reportAutonomousState;
+            alias 'SR-SAF-003 failSafeShutdown' for VehicleBaseline::failSafeShutdown;
+            alias 'SR-SAF-004 twoShutdownControls' for VehicleBaseline::twoShutdownControls;
+            alias 'SR-SAF-005 isolatePropulsionBattery' for VehicleBaseline::isolatePropulsionBattery;
+            alias 'SR-SAF-019 secureBallastIfRequired' for VehicleBaseline::secureBallastIfRequired;
+            alias 'SR-SAF-101 restrainSafetyDriver' for VehicleBaseline::restrainSafetyDriver;
+            alias 'SR-SAF-102 protectDriverFootSpace' for VehicleBaseline::protectDriverFootSpace;
+            alias 'SR-SAF-103 steeringControl' for VehicleBaseline::steeringControl;
+        }
+        package 'Vehicle and electrical' {
+            alias 'SR-ADC-111 measureDevelopmentEfficiency' for VehicleBaseline::measureDevelopmentEfficiency;
+            alias 'SR-SAF-104 batteryElectricProtection' for VehicleBaseline::batteryElectricProtection;
+            alias 'SR-P-005 prototypeDriverBallast' for VehicleBaseline::prototypeDriverBallast;
+            alias 'SR-P-101 prototypeRunningGearAndEnvelope' for VehicleBaseline::prototypeRunningGearAndEnvelope;
+            alias 'SR-P-102 prototypeTurningAndBraking' for VehicleBaseline::prototypeTurningAndBraking;
+        }
+        package 'Team and project' {
+            alias 'SR-PRJ-003 registerForADC' for ProcessBaseline::registerForADC;
+            alias 'SR-PRJ-101 submitBusinessPresentation' for ProcessBaseline::submitBusinessPresentation;
+            alias 'SR-DOC-003 maintainRuleTrace' for ProcessBaseline::maintainRuleTrace;
+            alias 'SR-DOC-101 traceBaselineRequirements' for ProcessBaseline::traceBaselineRequirements;
+        }
+    }
+
     package ModelViews {
         view reviewStart : StandardViewDefinitions::GeneralView {
-            doc /* [01] Start the Never Settlers team's first review for the Poland 2027 ADC Battery Electric
-               Prototype. Confirm the scope, then follow SysML links between behaviour, requirements,
-               architecture and planned checks to agree what the team should correct or verify. */
-            expose LogicalModel::ADCContext;
+            doc /* Goal and Scope. Demonstrate a safe, autonomous, energy-efficient run with the
+               Battery Electric Prototype for the Shell Eco-marathon Poland 2027 ADC. The car waits
+               for the start signal, drives autonomously, avoids the obstacle, stops at the designated
+               lines and resumes to the finish. Expand ADCContext for the course, Safety Driver and
+               official interfaces. The Safety Driver rides on board as a human actor outside the
+               technical vehicle boundary. */
             expose StakeholderExpectations::DemonstrateAutonomousVehicle;
+            expose LogicalModel::ADCContext;
+            expose LogicalModel::ADCContext::vehicle;
+            expose LogicalModel::ADCContext::course;
+            expose LogicalModel::ADCContext::safetyDriver;
+            expose LogicalModel::ADCContext::officials;
             render Views::asTreeDiagram;
         }
+        view requirementsOverview : StandardViewDefinitions::GeneralView {
+            doc /* Requirements Overview. Expand each of the four groups to find the original
+               requirements with their IDs, source, allocation and planned verification. Chapters I
+               and IV provide the rules. SR-ADC-111 records a team design requirement, and SR-ADC-110
+               uses the provisional Poland 2026 Chapter II planning basis. See ruleSources and
+               stopRuleTrace for source details and the edition comparison. */
+            expose ReviewRequirementGroups::'Autonomous operation';
+            expose ReviewRequirementGroups::'Autonomous operation'::*;
+            expose ReviewRequirementGroups::'Safety';
+            expose ReviewRequirementGroups::'Safety'::*;
+            expose ReviewRequirementGroups::'Vehicle and electrical';
+            expose ReviewRequirementGroups::'Vehicle and electrical'::*;
+            expose ReviewRequirementGroups::'Team and project';
+            expose ReviewRequirementGroups::'Team and project'::*;
+            render Views::asTreeDiagram;
+        }
+        view verificationOverview : StandardViewDefinitions::GeneralView {
+            doc /* Verification Overview. Read verificationStatus for the available model and rule
+               records and the planned vehicle checks. Use reviewOnboardControl for an inspection
+               of computer mounting, checkAutonomyDisengagement for a controlled test of authority
+               loss, and checkSectorStopPosition as a track-test example. The stop measurements are
+               presented in functionsOverview. */
+            expose ReviewEvidence::verificationStatus;
+            expose ReviewEvidence::reviewOnboardControl;
+            expose ReviewEvidence::checkAutonomyDisengagement;
+            expose ReviewEvidence::checkSectorStopPosition;
+            render Views::asTreeDiagram;
+        }
+        view subsystemOverview : StandardViewDefinitions::GeneralView {
+            doc /* Vehicle Subsystems. Open the six logical parts of vehicleDesign. Trace the existing
+               allocations and connections from perceive through the scene estimate, planning and
+               motion commands to steering, traction and braking. Use the existing interfaces and
+               part documentation to explain how motion, safety, power and platform fit together. */
+            expose LogicalModel::vehicleDesign;
+            expose LogicalModel::vehicleDesign::PerceptionSystem;
+            expose LogicalModel::vehicleDesign::AutonomousControlSystem;
+            expose LogicalModel::vehicleDesign::VehicleMotionSystem;
+            expose LogicalModel::vehicleDesign::SafetySystem;
+            expose LogicalModel::vehicleDesign::ElectricalEnergySystem;
+            expose LogicalModel::vehicleDesign::VehiclePlatform;
+            render Views::asTreeDiagram;
+        }
+        view functionsOverview : StandardViewDefinitions::ActionFlowView {
+            doc /* Vehicle Functions and Sector Stop. Start with F1 autonomous driving, F2 authority
+               release on hand-device release or a driving intervention, and F3 independent physical
+               propulsion isolation. Expand only F1 to follow perceive, plan, commandMotion and
+               actOnRoad through the sector stop and resumption. Use the F1 step documentation and
+               the exposed SR-ADC-103 and checkSectorStopPosition references for the rule and test. */
+            expose FunctionalAnalysis::driveCourse;
+            expose FunctionalAnalysis::disengageAutonomy;
+            expose FunctionalAnalysis::isolatePropulsionInEmergency;
+            expose FunctionalAnalysis::driveCourse::*;
+            expose VehicleBaseline::'★ 2027 SR-ADC-103 sectorStop';
+            expose ReviewEvidence::checkSectorStopPosition;
+            expose FunctionRequirementTrace::stopFunctionTrace;
+            expose ReviewEvidence::stopEvidenceTrace;
+            render Views::asInterconnectionDiagram;
+        }
+        view icsOptions : StandardViewDefinitions::GeneralView {
+            doc /* Onboard Architecture Alternatives. Compare one shared onboard node for local
+               perception and control data with two nodes that separate loads and need a response
+               to missing or stale scene data. Open onboardComputeDecision and reviewOnboardControl.
+               The central integration reference depends on meeting every processing deadline
+               under representative sensor load. A missed deadline reopens the distributed option. */
+            expose ICSArchitectures::CentralisedICS;
+            expose ICSArchitectures::CentralisedICS::onboardCompute;
+            expose ICSArchitectures::DistributedICS;
+            expose ICSArchitectures::DistributedICS::perceptionCompute;
+            expose ICSArchitectures::DistributedICS::controlCompute;
+            expose ICSArchitectures::onboardComputeDecision;
+            expose ReviewEvidence::reviewOnboardControl;
+            render Views::asTreeDiagram;
+        }
+
+        // Supplemental views for questions and supporting detail.
         view blackBox : StandardViewDefinitions::InterconnectionView {
-            doc /* [02] From the review scope, open the vehicle boundary and trace the course, driver and
+            doc /* For interface detail, open the vehicle boundary and trace the course, driver and
                official interfaces. The Safety Driver is a human actor outside the technical boundary and
                physically sits inside the vehicle during an attempt. */
             expose LogicalModel::ADCContext;
             render Views::asInterconnectionDiagram;
         }
         view attemptOverview : StandardViewDefinitions::GeneralView {
-            doc /* [03] From the context, follow one attempt from the start signal through obstacle avoidance,
+            doc /* From the context, follow one attempt from the start signal through obstacle avoidance,
                sector stops and the finish. Open F1 for the driving loop, F2 for loss of autonomy or F3
                for independent emergency shutdown. */
             expose FunctionalAnalysis::driveCourse;
@@ -783,25 +936,25 @@ package NeverSettlersA7 {
             render Views::asTreeDiagram;
         }
         view driveCourseFlow : StandardViewDefinitions::ActionFlowView {
-            doc /* [04] Zoom from the attempt into F1 to see how course cues and feedback become a path,
+            doc /* Zoom from the attempt into F1 to see how course cues and feedback become a path,
                motion commands and road motion. Point out the start signal and the current authority input. */
             expose FunctionalAnalysis::driveCourse;
             render Views::asInterconnectionDiagram;
         }
         view disengageAutonomyFlow : StandardViewDefinitions::ActionFlowView {
-            doc /* [05] From the attempt, follow F2 from hand-device release or driver input to immediate loss of
+            doc /* From the attempt, follow F2 from hand-device release or driver input to immediate loss of
                autonomous command authority. Show where the manual path, lamp and organiser contact are affected. */
             expose FunctionalAnalysis::disengageAutonomy;
             render Views::asInterconnectionDiagram;
         }
         view emergencyIsolationFlow : StandardViewDefinitions::ActionFlowView {
-            doc /* [06] After F2, follow F3 from an emergency control or open-circuit fault to physical battery
+            doc /* After F2, follow F3 from an emergency control or open-circuit fault to physical battery
                isolation, unavailable propulsion and cleared autonomous indications. The energy path is independent of the ICS. */
             expose FunctionalAnalysis::isolatePropulsionInEmergency;
             render Views::asInterconnectionDiagram;
         }
         view ruleSources : StandardViewDefinitions::GeneralView {
-            doc /* [07] Use the attempt to introduce the sources: 2027 I for the global vehicle baseline, 2027 IV for
+            doc /* Use the attempt to introduce the sources: 2027 I for the global vehicle baseline, 2027 IV for
                ADC, Poland 2026 II for provisional event inputs and 2025 III for the separate Championship Series. */
             expose ReviewEvidence::chapterI2027;
             expose ReviewEvidence::chapterIV2027;
@@ -809,22 +962,8 @@ package NeverSettlersA7 {
             expose ReviewEvidence::chapterIII2025;
             render Views::asTextualNotation;
         }
-        view requirementsOverview : StandardViewDefinitions::GridView {
-            doc /* [08] Apply those sources to selected operation, safety, vehicle and team requirements. Read
-               the source and planned verification in each element, and use requirementsBaseline for the complete list. */
-            expose VehicleBaseline::startAttempt;
-            expose VehicleBaseline::'★ 2027 SR-ADC-103 sectorStop';
-            expose VehicleBaseline::eventParameters;
-            expose VehicleBaseline::endAutonomousAuthority;
-            expose VehicleBaseline::isolatePropulsionBattery;
-            expose VehicleBaseline::prototypeTurningAndBraking;
-            expose VehicleBaseline::measureDevelopmentEfficiency;
-            expose ProcessBaseline::registerForADC;
-            expose ProcessBaseline::traceBaselineRequirements;
-            render Views::asElementTable;
-        }
         view stopRuleTrace : StandardViewDefinitions::GeneralView {
-            doc /* [09] Zoom into the starred rule to see what the stop planner and test must account for.
+            doc /* Zoom into the starred rule to see what the stop planner and test must account for.
                Follow Chapter IV to SR-ADC-103, F1 and the planned measurement of the stopped vehicle. */
             expose ReviewEvidence::chapterIV2026;
             expose ReviewEvidence::chapterIV2027;
@@ -836,15 +975,8 @@ package NeverSettlersA7 {
             expose ReviewEvidence::stopEvidenceTrace;
             render Views::asInterconnectionDiagram;
         }
-        view icsOptions : StandardViewDefinitions::GeneralView {
-            doc /* [10] Having seen the rules and flow, compare one onboard compute node with separate perception
-               and control nodes. Both implement onboard control and keep an independent emergency path. */
-            expose ICSArchitectures::CentralisedICS;
-            expose ICSArchitectures::DistributedICS;
-            render Views::asTreeDiagram;
-        }
         view icsReferenceDecision : StandardViewDefinitions::GeneralView {
-            doc /* [11] From the options, open the decision record to see why the central node is the integration
+            doc /* From the options, open the decision record to see why the central node is the integration
                reference and what measurements could reopen the choice. */
             expose ICSArchitectures::onboardComputeDecision;
             expose VehicleBaseline::onboardControl;
@@ -854,7 +986,7 @@ package NeverSettlersA7 {
             render Views::asTextualNotation;
         }
         view evidenceAndFeedback : StandardViewDefinitions::GeneralView {
-            doc /* [12-13] Close the decision discussion by checking what evidence exists, agreeing the next
+            doc /* Close the decision discussion by checking what evidence exists, agreeing the next
                physical check and capturing corrections to the scenario, interfaces or requirements. */
             expose ReviewEvidence::verificationStatus;
             expose ReviewEvidence::reviewQuestions;
@@ -862,7 +994,7 @@ package NeverSettlersA7 {
             render Views::asTextualNotation;
         }
         view evidenceDetails : StandardViewDefinitions::GridView {
-            doc /* [12] From evidenceAndFeedback, inspect the planned observations for stopping, driver intervention,
+            doc /* From evidenceAndFeedback, inspect the planned observations for stopping, driver intervention,
                emergency isolation and onboard computing. Return to the feedback view to agree priority and ownership. */
             expose ReviewEvidence::checkSectorStopPosition;
             expose ReviewEvidence::checkAutonomyDisengagement;
@@ -879,7 +1011,7 @@ package NeverSettlersA7 {
             expose FunctionalAnalysis::isolatePropulsionInEmergency;
         }
         view requirementsBaseline : StandardViewDefinitions::GridView {
-            doc /* [08] From the selected requirements, open the complete A6-derived vehicle and process baseline.
+            doc /* Consult the complete A6-derived vehicle and process baseline as a table.
                Use stable IDs to find the required detail, then return to requirementsOverview. */
             expose VehicleBaseline::*;
             expose ProcessBaseline::*;
@@ -887,7 +1019,7 @@ package NeverSettlersA7 {
             render Views::asElementTable;
         }
         view eventInputs : StandardViewDefinitions::GeneralView {
-            doc /* [08, 13] From requirements or feedback, check which event settings are inherited from
+            doc /* From requirements or feedback, check which event settings are inherited from
                Poland 2026 Chapter II. Confirm them against official Poland 2027 instructions when available. */
             expose VehicleBaseline::eventParameters;
             render Views::asTextualNotation;
