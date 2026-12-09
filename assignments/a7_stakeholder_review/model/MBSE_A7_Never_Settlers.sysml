@@ -793,42 +793,46 @@ package NeverSettlersA7 {
            which evidence to retain. Open inputs include the 2027 Poland settings, briefing, continuation limit,
            camera or telemetry instructions and compute capacity. Record feedback against the affected model ID. */
     }
-
+    
     package ReviewRequirementGroups {
         doc /* Presentation groups referencing the original baseline requirements. */
+
         package 'Autonomous operation' {
-            alias 'SR-ADC-101 startAttempt' for VehicleBaseline::startAttempt;
-            alias 'SR-ADC-102 trackEnvelope' for VehicleBaseline::trackEnvelope;
-            alias '★ 2027 SR-ADC-103 sectorStop' for VehicleBaseline::'★ 2027 SR-ADC-103 sectorStop';
-            alias 'SR-ADC-104 autonomousFinish' for VehicleBaseline::autonomousFinish;
-            alias 'SR-ADC-105 onboardControl' for VehicleBaseline::onboardControl;
-            alias 'SR-ADC-110 eventParameters' for VehicleBaseline::eventParameters;
+            requirement 'SR-ADC-101 startAttempt' ::> VehicleBaseline::startAttempt;
+            requirement 'SR-ADC-102 trackEnvelope' ::> VehicleBaseline::trackEnvelope;
+            requirement '★ 2027 SR-ADC-103 sectorStop' ::> VehicleBaseline::'★ 2027 SR-ADC-103 sectorStop';
+            requirement 'SR-ADC-104 autonomousFinish' ::> VehicleBaseline::autonomousFinish;
+            requirement 'SR-ADC-105 onboardControl' ::> VehicleBaseline::onboardControl;
+            requirement 'SR-ADC-110 eventParameters' ::> VehicleBaseline::eventParameters;
         }
+
         package 'Safety' {
-            alias 'SR-ADC-106 independentHandDevices' for VehicleBaseline::independentHandDevices;
-            alias 'SR-ADC-107 endAutonomousAuthority' for VehicleBaseline::endAutonomousAuthority;
-            alias 'SR-ADC-108 indicateAutonomousState' for VehicleBaseline::indicateAutonomousState;
-            alias 'SR-ADC-109 reportAutonomousState' for VehicleBaseline::reportAutonomousState;
-            alias 'SR-SAF-003 failSafeShutdown' for VehicleBaseline::failSafeShutdown;
-            alias 'SR-SAF-004 twoShutdownControls' for VehicleBaseline::twoShutdownControls;
-            alias 'SR-SAF-005 isolatePropulsionBattery' for VehicleBaseline::isolatePropulsionBattery;
-            alias 'SR-SAF-019 secureBallastIfRequired' for VehicleBaseline::secureBallastIfRequired;
-            alias 'SR-SAF-101 restrainSafetyDriver' for VehicleBaseline::restrainSafetyDriver;
-            alias 'SR-SAF-102 protectDriverFootSpace' for VehicleBaseline::protectDriverFootSpace;
-            alias 'SR-SAF-103 steeringControl' for VehicleBaseline::steeringControl;
+            requirement 'SR-ADC-106 independentHandDevices' ::> VehicleBaseline::independentHandDevices;
+            requirement 'SR-ADC-107 endAutonomousAuthority' ::> VehicleBaseline::endAutonomousAuthority;
+            requirement 'SR-ADC-108 indicateAutonomousState' ::> VehicleBaseline::indicateAutonomousState;
+            requirement 'SR-ADC-109 reportAutonomousState' ::> VehicleBaseline::reportAutonomousState;
+            requirement 'SR-SAF-003 failSafeShutdown' ::> VehicleBaseline::failSafeShutdown;
+            requirement 'SR-SAF-004 twoShutdownControls' ::> VehicleBaseline::twoShutdownControls;
+            requirement 'SR-SAF-005 isolatePropulsionBattery' ::> VehicleBaseline::isolatePropulsionBattery;
+            requirement 'SR-SAF-019 secureBallastIfRequired' ::> VehicleBaseline::secureBallastIfRequired;
+            requirement 'SR-SAF-101 restrainSafetyDriver' ::> VehicleBaseline::restrainSafetyDriver;
+            requirement 'SR-SAF-102 protectDriverFootSpace' ::> VehicleBaseline::protectDriverFootSpace;
+            requirement 'SR-SAF-103 steeringControl' ::> VehicleBaseline::steeringControl;
         }
+
         package 'Vehicle and electrical' {
-            alias 'SR-ADC-111 measureDevelopmentEfficiency' for VehicleBaseline::measureDevelopmentEfficiency;
-            alias 'SR-SAF-104 batteryElectricProtection' for VehicleBaseline::batteryElectricProtection;
-            alias 'SR-P-005 prototypeDriverBallast' for VehicleBaseline::prototypeDriverBallast;
-            alias 'SR-P-101 prototypeRunningGearAndEnvelope' for VehicleBaseline::prototypeRunningGearAndEnvelope;
-            alias 'SR-P-102 prototypeTurningAndBraking' for VehicleBaseline::prototypeTurningAndBraking;
+            requirement 'SR-ADC-111 measureDevelopmentEfficiency' ::> VehicleBaseline::measureDevelopmentEfficiency;
+            requirement 'SR-SAF-104 batteryElectricProtection' ::> VehicleBaseline::batteryElectricProtection;
+            requirement 'SR-P-005 prototypeDriverBallast' ::> VehicleBaseline::prototypeDriverBallast;
+            requirement 'SR-P-101 prototypeRunningGearAndEnvelope' ::> VehicleBaseline::prototypeRunningGearAndEnvelope;
+            requirement 'SR-P-102 prototypeTurningAndBraking' ::> VehicleBaseline::prototypeTurningAndBraking;
         }
+
         package 'Team and project' {
-            alias 'SR-PRJ-003 registerForADC' for ProcessBaseline::registerForADC;
-            alias 'SR-PRJ-101 submitBusinessPresentation' for ProcessBaseline::submitBusinessPresentation;
-            alias 'SR-DOC-003 maintainRuleTrace' for ProcessBaseline::maintainRuleTrace;
-            alias 'SR-DOC-101 traceBaselineRequirements' for ProcessBaseline::traceBaselineRequirements;
+            requirement 'SR-PRJ-003 registerForADC' ::> ProcessBaseline::registerForADC;
+            requirement 'SR-PRJ-101 submitBusinessPresentation' ::> ProcessBaseline::submitBusinessPresentation;
+            requirement 'SR-DOC-003 maintainRuleTrace' ::> ProcessBaseline::maintainRuleTrace;
+            requirement 'SR-DOC-101 traceBaselineRequirements' ::> ProcessBaseline::traceBaselineRequirements;
         }
     }
 
